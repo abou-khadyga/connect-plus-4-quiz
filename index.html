@@ -225,6 +225,10 @@ h2.sec{color:#0b2a4a;font-size:20px}
 </style>
 
 <style id="cp4-theme-final">
+.listenbar{margin:6px 0 16px;text-align:center}
+.listenbtn{display:block;width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#d9a43a,#f2d38a);color:#0b2a4a;font-family:inherit;font-size:19px;font-weight:800;padding:16px 14px;cursor:pointer;box-shadow:0 10px 22px rgba(217,164,58,.35)}
+.listenbtn:active{transform:translateY(1px)}
+.listenbar .lbl2{margin-top:9px;font-size:13px;color:#5b7189}
 .revealbox{background:#eefaf1;border:1.5px solid #2f9e63;border-radius:14px;padding:12px 14px;margin:12px 6px 2px;color:#14532d;font-size:15px;line-height:1.75;text-align:right}
 .revealbox b{color:#0f5132}
 .opt.right{border-color:#2f9e63 !important;background:#eefaf1 !important;box-shadow:inset 0 0 0 2px #2f9e63}
@@ -4421,9 +4425,9 @@ function quizScreen(){
       <input class="inp typing" id="ans" maxlength="6" placeholder="؟" value="${esc(val||"")}" autocomplete="off" spellcheck="false" dir="ltr">`;
   } else if(s.t==="script"){
     body = `
-      <div class="speak">
-        <button id="play" aria-label="اسمع النص">🔊</button>
-        <div class="lbl2">اضغط واسمع النص، وبعدين أجب عن السؤال</div>
+      <div class="listenbar">
+        <button id="play" class="listenbtn" aria-label="شغّل القطعة">▶ شغّل القطعة</button>
+        <div class="lbl2" id="playsub">دوس وشغّل القطعة الأول، وبعدين أجب عن السؤال</div>
       </div>
       <div class="qtext">${esc(it.q)}</div>
       <textarea class="copy" id="ans" placeholder="Write your answer here" spellcheck="false" dir="ltr">${esc(val||"")}</textarea>`;
@@ -4504,12 +4508,26 @@ function quizScreen(){
     if(s.t!=="copy") inp.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#next").click(); } });
   }
   if($("#play")) $("#play").onclick = ()=>{
-    const fallback = ()=> speak(s.t==="script" ? s.script : (it.word||""));
-    const name = (s.t==="script") ? (exam.id + ".mp3") : (exam.id + "-" + (cur.ii+1) + ".mp3");
+    const btn = $("#play"), sub = $("#playsub");
+    const setLabel = t=>{ if(btn) btn.textContent = t; };
+    const setSub = t=>{ if(sub) sub.textContent = t; };
+    if(s.t!=="script"){ speak(it.word||""); return; }
+    const src = AUDIO_BASE + exam.id + ".mp3";
+    const playIt = a => a.play().then(()=>setLabel("⏸ وقّف القطعة")).catch(()=>{
+      setLabel("▶ شغّل القطعة"); setSub("الصوت مش متاح — بنقرأ القطعة صوتيًا"); speak(s.script);
+    });
+    if(window.__cp4Audio && window.__cp4AudioSrc===src){
+      const a = window.__cp4Audio;
+      if(!a.paused){ a.pause(); setLabel("▶ شغّل القطعة"); return; }
+      a.currentTime = 0; playIt(a); return;
+    }
     try{
-      const a = new Audio(AUDIO_BASE + name);
-      a.play().catch(fallback);
-    }catch(e){ fallback(); }
+      const a = new Audio(src);
+      window.__cp4Audio = a; window.__cp4AudioSrc = src;
+      a.addEventListener("ended", ()=>setLabel("▶ شغّل القطعة"));
+      a.addEventListener("pause", ()=>setLabel("▶ شغّل القطعة"));
+      playIt(a);
+    }catch(e){ setSub("الصوت مش متاح — بنقرأ القطعة صوتيًا"); speak(s.script); }
   };
   app.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{
     set(b.dataset.v); quizScreen();
