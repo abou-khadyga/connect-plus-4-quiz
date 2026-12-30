@@ -231,6 +231,12 @@ h2.sec{color:#0b2a4a;font-size:20px}
 .listenbtn{display:block;width:100%;border:0;border-radius:16px;background:linear-gradient(135deg,#d9a43a,#f2d38a);color:#0b2a4a;font-family:inherit;font-size:19px;font-weight:800;padding:16px 14px;cursor:pointer;box-shadow:0 10px 22px rgba(217,164,58,.35)}
 .listenbtn:active{transform:translateY(1px)}
 .listenbar .lbl2{margin-top:9px;font-size:13px;color:#5b7189}
+.review{margin:18px 0 6px;background:#fff;border:1px solid rgba(11,42,74,.14);border-radius:14px;padding:12px 14px;text-align:right}
+.rvh{font-weight:800;color:#0b2a4a;font-size:14.5px;margin-bottom:10px}
+.rvi{border-top:1px dashed rgba(11,42,74,.16);padding:9px 0;font-size:13.5px;line-height:1.7}
+.rvq{color:#10263d;font-weight:700;margin-bottom:3px}
+.rvm{color:#a8261e}
+.rva{color:#1c6b4a;font-weight:700}
 .revealbox{background:#eefaf1;border:1.5px solid #2f9e63;border-radius:14px;padding:12px 14px;margin:12px 6px 2px;color:#14532d;font-size:15px;line-height:1.75;text-align:right}
 .revealbox b{color:#0f5132}
 .opt.right{border-color:#2f9e63 !important;background:#eefaf1 !important;box-shadow:inset 0 0 0 2px #2f9e63}
@@ -321,19 +327,19 @@ const EXAMS = [
     "items": [
      {
       "q": "Where does Amir work?",
-      "ans": "He works for a design company."
+      "_a": "IkhlIHdvcmtzIGZvciBhIGRlc2lnbiBjb21wYW55LiI="
      },
      {
       "q": "What isn't Amir good at?",
-      "ans": "He isn't good at listening to his team members' ideas."
+      "_a": "IkhlIGlzbid0IGdvb2QgYXQgbGlzdGVuaW5nIHRvIGhpcyB0ZWFtIG1lbWJlcnMnIGlkZWFzLiI="
      },
      {
       "q": "When does Amir get upset?",
-      "ans": "He gets upset when things are difficult at work."
+      "_a": "IkhlIGdldHMgdXBzZXQgd2hlbiB0aGluZ3MgYXJlIGRpZmZpY3VsdCBhdCB3b3JrLiI="
      },
      {
       "q": "What should Amir do to be a good team member?",
-      "ans": "He should share his ideas and feelings with the other team members."
+      "_a": "IkhlIHNob3VsZCBzaGFyZSBoaXMgaWRlYXMgYW5kIGZlZWxpbmdzIHdpdGggdGhlIG90aGVyIHRlYW0gbWVtYmVycy4i"
      }
     ]
    },
@@ -352,19 +358,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "feathers"
+      "_a": "ImZlYXRoZXJzIg=="
      },
      {
       "n": 2,
-      "ans": "seeds"
+      "_a": "InNlZWRzIg=="
      },
      {
       "n": 3,
-      "ans": "nests"
+      "_a": "Im5lc3RzIg=="
      },
      {
       "n": 4,
-      "ans": "safe"
+      "_a": "InNhZmUi"
      }
     ]
    },
@@ -383,7 +389,7 @@ const EXAMS = [
        "strong",
        "tired"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "Boats could ...................................... on the Nile of Egypt.",
@@ -393,7 +399,7 @@ const EXAMS = [
        "control",
        "sail"
       ],
-      "ans": 3
+      "_a": "Mw=="
      }
     ]
    },
@@ -405,11 +411,11 @@ const EXAMS = [
     "items": [
      {
       "q": "What was Ahmed doing yesterday?",
-      "ans": "He was reading a book about Ancient Egypt."
+      "_a": "IkhlIHdhcyByZWFkaW5nIGEgYm9vayBhYm91dCBBbmNpZW50IEVneXB0LiI="
      },
      {
       "q": "Who united the two parts of Egypt?",
-      "ans": "Pharaoh Mena united the two parts of Egypt."
+      "_a": "IlBoYXJhb2ggTWVuYSB1bml0ZWQgdGhlIHR3byBwYXJ0cyBvZiBFZ3lwdC4i"
      }
     ],
     "passage": "Ahmed is a clever boy. He is interested in getting new information about the history of Egypt. Yesterday, he was reading a book about Ancient Egypt. In the past, there were two separate areas in Egypt. Lower Egypt was in the north, where the Nile joins the sea. Upper Egypt was in the south, where the Nile flows through the deserts of Africa. In about 3200 BCE, one pharaoh, Mena joined these two parts to unite the country of Egypt. Egypt controlled the Nile as far as boats could sail on it, so it became very [[powerful]]."
@@ -422,11 +428,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Khayameya school is traveling all winter.",
-      "ans": "F"
+      "_a": "IkYi"
      },
      {
       "q": "Zeinab went to grandpa's house by bus.",
-      "ans": "F"
+      "_a": "IkYi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -445,7 +451,7 @@ const EXAMS = [
        "touch",
        "see"
       ],
-      "ans": 3
+      "_a": "Mw=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -464,7 +470,7 @@ const EXAMS = [
        "middle",
        "second"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "Repetition means ...................................... .",
@@ -474,7 +480,7 @@ const EXAMS = [
        "describing a picture",
        "writing a poem"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "The word \"hurry\" rhymes with ...................................... .",
@@ -484,7 +490,7 @@ const EXAMS = [
        "butterfly",
        "happy"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -503,7 +509,7 @@ const EXAMS = [
        "go",
        "going"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "Giraffes are ...................................... animals in the world.",
@@ -513,7 +519,7 @@ const EXAMS = [
        "as tall",
        "taller"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Soha doesn't ...................................... a car.",
@@ -523,7 +529,7 @@ const EXAMS = [
        "do",
        "is"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "I have a new dress. The new dress is ...................................... .",
@@ -533,7 +539,7 @@ const EXAMS = [
        "theirs",
        "my"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -552,7 +558,7 @@ const EXAMS = [
        "history",
        "a long"
       ],
-      "ans": "Folk dancing in Egypt has a long history."
+      "_a": "IkZvbGsgZGFuY2luZyBpbiBFZ3lwdCBoYXMgYSBsb25nIGhpc3RvcnkuIg=="
      },
      {
       "words": [
@@ -562,7 +568,7 @@ const EXAMS = [
        "we",
        "electricity?"
       ],
-      "ans": "How can we make electricity?"
+      "_a": "IkhvdyBjYW4gd2UgbWFrZSBlbGVjdHJpY2l0eT8i"
      }
     ]
    },
@@ -580,7 +586,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Ancient Egypt has a long history. A pharaoh called Mena united Upper Egypt and Lower Egypt. People built the pyramids a very long time ago. We can still see them today."
+      "_a": "IkFuY2llbnQgRWd5cHQgaGFzIGEgbG9uZyBoaXN0b3J5LiBBIHBoYXJhb2ggY2FsbGVkIE1lbmEgdW5pdGVkIFVwcGVyIEVneXB0IGFuZCBMb3dlciBFZ3lwdC4gUGVvcGxlIGJ1aWx0IHRoZSBweXJhbWlkcyBhIHZlcnkgbG9uZyB0aW1lIGFnby4gV2UgY2FuIHN0aWxsIHNlZSB0aGVtIHRvZGF5LiI="
      }
     ]
    }
@@ -602,19 +608,19 @@ const EXAMS = [
     "items": [
      {
       "q": "What is Braille?",
-      "ans": "It is a code which blind people can use to read."
+      "_a": "Ikl0IGlzIGEgY29kZSB3aGljaCBibGluZCBwZW9wbGUgY2FuIHVzZSB0byByZWFkLiI="
      },
      {
       "q": "How do the blind read?",
-      "ans": "They touch the dots with their fingers."
+      "_a": "IlRoZXkgdG91Y2ggdGhlIGRvdHMgd2l0aCB0aGVpciBmaW5nZXJzLiI="
      },
      {
       "q": "Why does the blind person touch the dots?",
-      "ans": "To find out what they mean."
+      "_a": "IlRvIGZpbmQgb3V0IHdoYXQgdGhleSBtZWFuLiI="
      },
      {
       "q": "Who was Braille invented by?",
-      "ans": "It was invented by Louis Braille."
+      "_a": "Ikl0IHdhcyBpbnZlbnRlZCBieSBMb3VpcyBCcmFpbGxlLiI="
      }
     ]
    },
@@ -633,19 +639,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "vitamins"
+      "_a": "InZpdGFtaW5zIg=="
      },
      {
       "n": 2,
-      "ans": "fat"
+      "_a": "ImZhdCI="
      },
      {
       "n": 3,
-      "ans": "healthy"
+      "_a": "ImhlYWx0aHki"
      },
      {
       "n": 4,
-      "ans": "water"
+      "_a": "IndhdGVyIg=="
      }
     ]
    },
@@ -664,7 +670,7 @@ const EXAMS = [
        "community",
        "children"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The writer lives in a friendly and ...................................... community.",
@@ -674,7 +680,7 @@ const EXAMS = [
        "bad",
        "poor"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ]
    },
@@ -686,11 +692,11 @@ const EXAMS = [
     "items": [
      {
       "q": "How do people in the community help each other?",
-      "ans": "They help each other and work together to keep the neighborhood clean and safe."
+      "_a": "IlRoZXkgaGVscCBlYWNoIG90aGVyIGFuZCB3b3JrIHRvZ2V0aGVyIHRvIGtlZXAgdGhlIG5laWdoYm9yaG9vZCBjbGVhbiBhbmQgc2FmZS4i"
      },
      {
       "q": "What does the writer do to help the community?",
-      "ans": "He picks up trash in the park, plants flowers, helps younger children with their homework and teaches them good habits."
+      "_a": "IkhlIHBpY2tzIHVwIHRyYXNoIGluIHRoZSBwYXJrLCBwbGFudHMgZmxvd2VycywgaGVscHMgeW91bmdlciBjaGlsZHJlbiB3aXRoIHRoZWlyIGhvbWV3b3JrIGFuZCB0ZWFjaGVzIHRoZW0gZ29vZCBoYWJpdHMuIg=="
      }
     ],
     "passage": "I live in a friendly and active community. People here help each other and work together to keep the neighborhood clean and safe. I help my community in different ways. I pick up trash in the park and plant flowers to make the streets beautiful. I also help younger children with their homework and teach them good habits. Helping others makes me feel happy and proud. Together, we make our community a better place to live, where everyone can feel safe and cared for."
@@ -703,11 +709,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Grandpa was one of the tent makers.",
-      "ans": "T"
+      "_a": "IlQi"
      },
      {
       "q": "Zeinab's friends are lazy.",
-      "ans": "F"
+      "_a": "IkYi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -726,7 +732,7 @@ const EXAMS = [
        "painting",
        "writing"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -745,7 +751,7 @@ const EXAMS = [
        "rhyme",
        "rhythm"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "The words \"field and tree\" are examples of ...................................... .",
@@ -755,7 +761,7 @@ const EXAMS = [
        "imagery",
        "poems"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The words ...................................... rhyme.",
@@ -765,7 +771,7 @@ const EXAMS = [
        "stalk / spot",
        "not / rain"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -784,7 +790,7 @@ const EXAMS = [
        "go",
        "went"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Ali's bag is ...................................... than my bag.",
@@ -794,7 +800,7 @@ const EXAMS = [
        "biggest",
        "as big"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "We ...................................... fish last week.",
@@ -804,7 +810,7 @@ const EXAMS = [
        "ate",
        "eating"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "People ...................................... travel to space in the future.",
@@ -814,7 +820,7 @@ const EXAMS = [
        "were",
        "would"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -833,7 +839,7 @@ const EXAMS = [
        "school",
        "after"
       ],
-      "ans": "We often play tennis after school."
+      "_a": "IldlIG9mdGVuIHBsYXkgdGVubmlzIGFmdGVyIHNjaG9vbC4i"
      },
      {
       "words": [
@@ -844,7 +850,7 @@ const EXAMS = [
        "whale",
        "the?"
       ],
-      "ans": "How big is the blue whale?"
+      "_a": "IkhvdyBiaWcgaXMgdGhlIGJsdWUgd2hhbGU/Ig=="
      }
     ]
    },
@@ -862,7 +868,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Hi Hazem, I like travelling by plane because it is fast. Ships are slow but they are nice. I also travel by train to visit my family. Travel is fun. Your friend, Ehab"
+      "_a": "IkhpIEhhemVtLCBJIGxpa2UgdHJhdmVsbGluZyBieSBwbGFuZSBiZWNhdXNlIGl0IGlzIGZhc3QuIFNoaXBzIGFyZSBzbG93IGJ1dCB0aGV5IGFyZSBuaWNlLiBJIGFsc28gdHJhdmVsIGJ5IHRyYWluIHRvIHZpc2l0IG15IGZhbWlseS4gVHJhdmVsIGlzIGZ1bi4gWW91ciBmcmllbmQsIEVoYWIi"
      }
     ]
    }
@@ -884,19 +890,19 @@ const EXAMS = [
     "items": [
      {
       "q": "Who did Alice meet by the river?",
-      "ans": "She met a white rabbit."
+      "_a": "IlNoZSBtZXQgYSB3aGl0ZSByYWJiaXQuIg=="
      },
      {
       "q": "Where did Alice arrive after following the rabbit?",
-      "ans": "She arrived in Wonderland."
+      "_a": "IlNoZSBhcnJpdmVkIGluIFdvbmRlcmxhbmQuIg=="
      },
      {
       "q": "What words were written on the bottle?",
-      "ans": "The words \"Drink me\" were written on the bottle."
+      "_a": "IlRoZSB3b3JkcyBcIkRyaW5rIG1lXCIgd2VyZSB3cml0dGVuIG9uIHRoZSBib3R0bGUuIg=="
      },
      {
       "q": "How did Alice react to the strange things that happened to her?",
-      "ans": "She stayed calm and careful."
+      "_a": "IlNoZSBzdGF5ZWQgY2FsbSBhbmQgY2FyZWZ1bC4i"
      }
     ]
    },
@@ -915,19 +921,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "chew"
+      "_a": "ImNoZXci"
      },
      {
       "n": 2,
-      "ans": "stomach"
+      "_a": "InN0b21hY2gi"
      },
      {
       "n": 3,
-      "ans": "liquids"
+      "_a": "ImxpcXVpZHMi"
      },
      {
       "n": 4,
-      "ans": "nutrients"
+      "_a": "Im51dHJpZW50cyI="
      }
     ]
    },
@@ -946,7 +952,7 @@ const EXAMS = [
        "unite",
        "mix"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The Nile flows through the ...................................... of Africa.",
@@ -956,7 +962,7 @@ const EXAMS = [
        "parks",
        "canals"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -968,11 +974,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Where did people start to live about 9,000 years ago?",
-      "ans": "They started to live near the Nile."
+      "_a": "IlRoZXkgc3RhcnRlZCB0byBsaXZlIG5lYXIgdGhlIE5pbGUuIg=="
      },
      {
       "q": "Who joined the two parts to unite the country?",
-      "ans": "Pharaoh Mena joined the two parts."
+      "_a": "IlBoYXJhb2ggTWVuYSBqb2luZWQgdGhlIHR3byBwYXJ0cy4i"
      }
     ],
     "passage": "Egypt is a country with a very long history. People started to live near the Nile about 9,000 years ago, in 7000 BCE. At first, there were two separate areas. Lower Egypt was in the north, where the Nile joins the sea. Upper Egypt was in the south, where the Nile flows through the deserts of Africa. In about 3200 BCE, one pharaoh, Mena joined these two parts to unite the country of Egypt. Egypt controlled the Nile as far as boats could sail on it, so it became very powerful."
@@ -985,11 +991,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Zeinab liked to learn sewing.",
-      "ans": "T"
+      "_a": "IlQi"
      },
      {
       "q": "Zeinab's friends are very clever.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -1008,7 +1014,7 @@ const EXAMS = [
        "brothers",
        "cousins"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -1027,7 +1033,7 @@ const EXAMS = [
        "rhyme",
        "voice"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "The poet uses ...................................... to help us imagine pictures in our minds.",
@@ -1037,7 +1043,7 @@ const EXAMS = [
        "rhyme",
        "tones"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "...................................... means two or more words that have the same ending sound.",
@@ -1047,7 +1053,7 @@ const EXAMS = [
        "Repetition",
        "Flow"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -1066,7 +1072,7 @@ const EXAMS = [
        "isn't",
        "hasn't"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "Roots ...................................... under the soil.",
@@ -1076,7 +1082,7 @@ const EXAMS = [
        "grows",
        "grow"
       ],
-      "ans": 3
+      "_a": "Mw=="
      },
      {
       "q": "My grandpa ...................................... in a two-bedroom apartment.",
@@ -1086,7 +1092,7 @@ const EXAMS = [
        "live",
        "don't live"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Aya is ...................................... than her brother.",
@@ -1096,7 +1102,7 @@ const EXAMS = [
        "oldest",
        "the oldest"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -1114,7 +1120,7 @@ const EXAMS = [
        "Mazen",
        "shoes"
       ],
-      "ans": "These shoes belong to Mazen."
+      "_a": "IlRoZXNlIHNob2VzIGJlbG9uZyB0byBNYXplbi4i"
      },
      {
       "words": [
@@ -1124,7 +1130,7 @@ const EXAMS = [
        "with",
        "Birds"
       ],
-      "ans": "Birds eat with their beaks."
+      "_a": "IkJpcmRzIGVhdCB3aXRoIHRoZWlyIGJlYWtzLiI="
      }
     ]
    },
@@ -1141,7 +1147,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Birds are warm-blooded animals. They have feathers which help them to fly. They have beaks and they eat seeds and nuts with them. Birds lay eggs in nests. They are amazing animals."
+      "_a": "IkJpcmRzIGFyZSB3YXJtLWJsb29kZWQgYW5pbWFscy4gVGhleSBoYXZlIGZlYXRoZXJzIHdoaWNoIGhlbHAgdGhlbSB0byBmbHkuIFRoZXkgaGF2ZSBiZWFrcyBhbmQgdGhleSBlYXQgc2VlZHMgYW5kIG51dHMgd2l0aCB0aGVtLiBCaXJkcyBsYXkgZWdncyBpbiBuZXN0cy4gVGhleSBhcmUgYW1hemluZyBhbmltYWxzLiI="
      }
     ]
    }
@@ -1163,19 +1169,19 @@ const EXAMS = [
     "items": [
      {
       "q": "Who were Mowgli's best friends?",
-      "ans": "They were Baloo the bear and Bagheera the black panther."
+      "_a": "IlRoZXkgd2VyZSBCYWxvbyB0aGUgYmVhciBhbmQgQmFnaGVlcmEgdGhlIGJsYWNrIHBhbnRoZXIuIg=="
      },
      {
       "q": "What did Mowgli see near the river?",
-      "ans": "He saw a green dragonfly and a small blue bird."
+      "_a": "IkhlIHNhdyBhIGdyZWVuIGRyYWdvbmZseSBhbmQgYSBzbWFsbCBibHVlIGJpcmQuIg=="
      },
      {
       "q": "What animals were climbing a tree?",
-      "ans": "Two monkeys were climbing a tree."
+      "_a": "IlR3byBtb25rZXlzIHdlcmUgY2xpbWJpbmcgYSB0cmVlLiI="
      },
      {
       "q": "What did Mowgli learn at the end of the story?",
-      "ans": "He learned that every animal is special and important."
+      "_a": "IkhlIGxlYXJuZWQgdGhhdCBldmVyeSBhbmltYWwgaXMgc3BlY2lhbCBhbmQgaW1wb3J0YW50LiI="
      }
     ]
    },
@@ -1194,19 +1200,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "grade"
+      "_a": "ImdyYWRlIg=="
      },
      {
       "n": 2,
-      "ans": "lesson"
+      "_a": "Imxlc3NvbiI="
      },
      {
       "n": 3,
-      "ans": "digestive"
+      "_a": "ImRpZ2VzdGl2ZSI="
      },
      {
       "n": 4,
-      "ans": "drink"
+      "_a": "ImRyaW5rIg=="
      }
     ]
    },
@@ -1225,7 +1231,7 @@ const EXAMS = [
        "birds",
        "plants"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "The opposite of the underlined word \"live\" is ...................................... .",
@@ -1235,7 +1241,7 @@ const EXAMS = [
        "eat",
        "swim"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ]
    },
@@ -1247,11 +1253,11 @@ const EXAMS = [
     "items": [
      {
       "q": "What are the two types of animals?",
-      "ans": "They are vertebrates and invertebrates."
+      "_a": "IlRoZXkgYXJlIHZlcnRlYnJhdGVzIGFuZCBpbnZlcnRlYnJhdGVzLiI="
      },
      {
       "q": "Why do you think fish need fins to survive in water?",
-      "ans": "Because fins help them swim in the water."
+      "_a": "IkJlY2F1c2UgZmlucyBoZWxwIHRoZW0gc3dpbSBpbiB0aGUgd2F0ZXIuIg=="
      }
     ],
     "passage": "There are two types of animals: Vertebrates and invertebrates. Vertebrates are animals with a backbone. Fish are cold-blooded and [[live]] in water. They have scales and fins to help them swim. They can live in fresh water or sea water. They lay eggs and breathe through their gills."
@@ -1264,11 +1270,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Mom thinks that Zeinab can help her grandpa.",
-      "ans": "T"
+      "_a": "IlQi"
      },
      {
       "q": "Grandpa measured and cut all pieces by machine.",
-      "ans": "F"
+      "_a": "IkYi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -1287,7 +1293,7 @@ const EXAMS = [
        "fall",
        "winter"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -1306,7 +1312,7 @@ const EXAMS = [
        "rhyme",
        "imagine"
       ],
-      "ans": 3
+      "_a": "Mw=="
      },
      {
       "q": "The person who writes a poem is called a ...................................... .",
@@ -1316,7 +1322,7 @@ const EXAMS = [
        "reader",
        "explorer"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "The word \"glad\" rhymes with ...................................... .",
@@ -1326,7 +1332,7 @@ const EXAMS = [
        "gold",
        "head"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -1345,7 +1351,7 @@ const EXAMS = [
        "yours",
        "mine"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "She doesn't ...................................... to run.",
@@ -1355,7 +1361,7 @@ const EXAMS = [
        "wanted",
        "wanting"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Malak is ...................................... than Mariam.",
@@ -1365,7 +1371,7 @@ const EXAMS = [
        "tallest",
        "as tall"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "We ...................................... to a podcast two days ago.",
@@ -1375,7 +1381,7 @@ const EXAMS = [
        "listened",
        "listening"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -1394,7 +1400,7 @@ const EXAMS = [
        "use",
        "sunlight"
       ],
-      "ans": "We use solar panels to collect sunlight."
+      "_a": "IldlIHVzZSBzb2xhciBwYW5lbHMgdG8gY29sbGVjdCBzdW5saWdodC4i"
      },
      {
       "words": [
@@ -1405,7 +1411,7 @@ const EXAMS = [
        "a pond",
        "is"
       ],
-      "ans": "A micro-habitat is a small area such as a pond."
+      "_a": "IkEgbWljcm8taGFiaXRhdCBpcyBhIHNtYWxsIGFyZWEgc3VjaCBhcyBhIHBvbmQuIg=="
      }
     ]
    },
@@ -1423,7 +1429,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Hi Maged, at the weekend I do creative things. I paint pictures and practice drawing. Sometimes I play football in the park with my friends. I like my weekend. Your friend, Yasser"
+      "_a": "IkhpIE1hZ2VkLCBhdCB0aGUgd2Vla2VuZCBJIGRvIGNyZWF0aXZlIHRoaW5ncy4gSSBwYWludCBwaWN0dXJlcyBhbmQgcHJhY3RpY2UgZHJhd2luZy4gU29tZXRpbWVzIEkgcGxheSBmb290YmFsbCBpbiB0aGUgcGFyayB3aXRoIG15IGZyaWVuZHMuIEkgbGlrZSBteSB3ZWVrZW5kLiBZb3VyIGZyaWVuZCwgWWFzc2VyIg=="
      }
     ]
    }
@@ -1445,19 +1451,19 @@ const EXAMS = [
     "items": [
      {
       "q": "What are vertebrates?",
-      "ans": "They are animals with a backbone."
+      "_a": "IlRoZXkgYXJlIGFuaW1hbHMgd2l0aCBhIGJhY2tib25lLiI="
      },
      {
       "q": "Are birds warm-blooded or cold-blooded?",
-      "ans": "Birds are warm-blooded."
+      "_a": "IkJpcmRzIGFyZSB3YXJtLWJsb29kZWQuIg=="
      },
      {
       "q": "What is the smallest bird?",
-      "ans": "The bee hummingbird is the smallest bird."
+      "_a": "IlRoZSBiZWUgaHVtbWluZ2JpcmQgaXMgdGhlIHNtYWxsZXN0IGJpcmQuIg=="
      },
      {
       "q": "What is the biggest bird?",
-      "ans": "The ostrich is the biggest bird."
+      "_a": "IlRoZSBvc3RyaWNoIGlzIHRoZSBiaWdnZXN0IGJpcmQuIg=="
      }
     ]
    },
@@ -1476,19 +1482,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "good"
+      "_a": "Imdvb2Qi"
      },
      {
       "n": 2,
-      "ans": "snacks"
+      "_a": "InNuYWNrcyI="
      },
      {
       "n": 3,
-      "ans": "habits"
+      "_a": "ImhhYml0cyI="
      },
      {
       "n": 4,
-      "ans": "days"
+      "_a": "ImRheXMi"
      }
     ]
    },
@@ -1507,7 +1513,7 @@ const EXAMS = [
        "Frogs",
        "Turtles"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "...................................... are the only mammals that can fly.",
@@ -1517,7 +1523,7 @@ const EXAMS = [
        "Bats",
        "Seals"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -1529,11 +1535,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Where do most mammals live?",
-      "ans": "Most mammals live on the land."
+      "_a": "Ik1vc3QgbWFtbWFscyBsaXZlIG9uIHRoZSBsYW5kLiI="
      },
      {
       "q": "What do mammals feed their babies?",
-      "ans": "They feed their babies with milk."
+      "_a": "IlRoZXkgZmVlZCB0aGVpciBiYWJpZXMgd2l0aCBtaWxrLiI="
      }
     ],
     "passage": "Mammals are warm-blooded. They have hair or fur on their bodies and feed their babies with milk. They give birth to their babies. Humans are mammals. Most mammals live on the land, but some live in the sea like dolphins or whales. Bats are the only mammals that can fly."
@@ -1546,11 +1552,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Zeinab went to her grandpa's house by car.",
-      "ans": "F"
+      "_a": "IkYi"
      },
      {
       "q": "Grandpa can't see well to sew.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -1569,7 +1575,7 @@ const EXAMS = [
        "book",
        "tent"
       ],
-      "ans": 3
+      "_a": "Mw=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -1588,7 +1594,7 @@ const EXAMS = [
        "repetition",
        "rhyme"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The expression that creates a clear picture in your mind is ...................................... .",
@@ -1598,7 +1604,7 @@ const EXAMS = [
        "brown and furry",
        "sound and light"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The word \"walk\" rhymes with ...................................... .",
@@ -1608,7 +1614,7 @@ const EXAMS = [
        "hurry",
        "furry"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -1627,7 +1633,7 @@ const EXAMS = [
        "to like",
        "not like"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Salma walks ...................................... than her sister.",
@@ -1637,7 +1643,7 @@ const EXAMS = [
        "slowly",
        "slowest"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Ants are stronger ...................................... humans.",
@@ -1647,7 +1653,7 @@ const EXAMS = [
        "that",
        "there"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "This is our sports club. It's ...................................... .",
@@ -1657,7 +1663,7 @@ const EXAMS = [
        "hers",
        "his"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -1676,7 +1682,7 @@ const EXAMS = [
        "colors",
        "bright?"
       ],
-      "ans": "Why do flowers have bright colors?"
+      "_a": "IldoeSBkbyBmbG93ZXJzIGhhdmUgYnJpZ2h0IGNvbG9ycz8i"
      },
      {
       "words": [
@@ -1686,7 +1692,7 @@ const EXAMS = [
        "fast",
        "very"
       ],
-      "ans": "The dragonfly can fly very fast."
+      "_a": "IlRoZSBkcmFnb25mbHkgY2FuIGZseSB2ZXJ5IGZhc3QuIg=="
      }
     ]
    },
@@ -1704,7 +1710,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Egypt has lots of traditional music. Folk musicians play traditional instruments like the violin and the rebaba. Folk music is very popular in Egypt, and people love singing these songs at weddings and special days."
+      "_a": "IkVneXB0IGhhcyBsb3RzIG9mIHRyYWRpdGlvbmFsIG11c2ljLiBGb2xrIG11c2ljaWFucyBwbGF5IHRyYWRpdGlvbmFsIGluc3RydW1lbnRzIGxpa2UgdGhlIHZpb2xpbiBhbmQgdGhlIHJlYmFiYS4gRm9sayBtdXNpYyBpcyB2ZXJ5IHBvcHVsYXIgaW4gRWd5cHQsIGFuZCBwZW9wbGUgbG92ZSBzaW5naW5nIHRoZXNlIHNvbmdzIGF0IHdlZGRpbmdzIGFuZCBzcGVjaWFsIGRheXMuIg=="
      }
     ]
    }
@@ -1726,19 +1732,19 @@ const EXAMS = [
     "items": [
      {
       "q": "What's a community?",
-      "ans": "It is a group of people who live and work together in the same area."
+      "_a": "Ikl0IGlzIGEgZ3JvdXAgb2YgcGVvcGxlIHdobyBsaXZlIGFuZCB3b3JrIHRvZ2V0aGVyIGluIHRoZSBzYW1lIGFyZWEuIg=="
      },
      {
       "q": "What does the community include?",
-      "ans": "It includes families, neighbors, friends and schools."
+      "_a": "Ikl0IGluY2x1ZGVzIGZhbWlsaWVzLCBuZWlnaGJvcnMsIGZyaWVuZHMgYW5kIHNjaG9vbHMuIg=="
      },
      {
       "q": "Why is the community a great way for us?",
-      "ans": "It is a great way to make new friends and share ideas."
+      "_a": "Ikl0IGlzIGEgZ3JlYXQgd2F5IHRvIG1ha2UgbmV3IGZyaWVuZHMgYW5kIHNoYXJlIGlkZWFzLiI="
      },
      {
       "q": "How do you feel in a community?",
-      "ans": "We feel safe and happy in our community."
+      "_a": "IldlIGZlZWwgc2FmZSBhbmQgaGFwcHkgaW4gb3VyIGNvbW11bml0eS4i"
      }
     ]
    },
@@ -1757,19 +1763,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "skeleton"
+      "_a": "InNrZWxldG9uIg=="
      },
      {
       "n": 2,
-      "ans": "bones"
+      "_a": "ImJvbmVzIg=="
      },
      {
       "n": 3,
-      "ans": "body"
+      "_a": "ImJvZHki"
      },
      {
       "n": 4,
-      "ans": "live"
+      "_a": "ImxpdmUi"
      }
     ]
    },
@@ -1788,7 +1794,7 @@ const EXAMS = [
        "answer",
        "do"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "We use our senses every ...................................... .",
@@ -1798,7 +1804,7 @@ const EXAMS = [
        "week",
        "year"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -1810,11 +1816,11 @@ const EXAMS = [
     "items": [
      {
       "q": "What do we taste with?",
-      "ans": "We taste with our tongue."
+      "_a": "IldlIHRhc3RlIHdpdGggb3VyIHRvbmd1ZS4i"
      },
      {
       "q": "Why are our senses important?",
-      "ans": "They help us understand the world around us and take in a lot of information."
+      "_a": "IlRoZXkgaGVscCB1cyB1bmRlcnN0YW5kIHRoZSB3b3JsZCBhcm91bmQgdXMgYW5kIHRha2UgaW4gYSBsb3Qgb2YgaW5mb3JtYXRpb24uIg=="
      }
     ],
     "passage": "We use our senses every day to help us understand the world around us. We use our eyes to see and our ears to hear. We smell with our nose, taste with our tongue and we can feel with our skin. Our senses are working all the time and they take in a lot of information."
@@ -1827,11 +1833,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Grandpa's eyes are very good.",
-      "ans": "F"
+      "_a": "IkYi"
      },
      {
       "q": "Zeinab's friends are very clever.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -1850,7 +1856,7 @@ const EXAMS = [
        "pots",
        "chairs"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -1869,7 +1875,7 @@ const EXAMS = [
        "imagery",
        "tones"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The word that describes how the caterpillar looks is ...................................... .",
@@ -1879,7 +1885,7 @@ const EXAMS = [
        "rainy",
        "windy"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "The letters A, B and C are used to show the ...................................... of a poem.",
@@ -1889,7 +1895,7 @@ const EXAMS = [
        "rhyme pattern",
        "title"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -1908,7 +1914,7 @@ const EXAMS = [
        "visiting",
        "visits"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "English is ...................................... than science.",
@@ -1918,7 +1924,7 @@ const EXAMS = [
        "an interesting",
        "the interesting"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "People ...................................... travel to Mars in 2030.",
@@ -1928,7 +1934,7 @@ const EXAMS = [
        "will",
        "be"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "We ...................................... go to bed late to get up early.",
@@ -1938,7 +1944,7 @@ const EXAMS = [
        "aren't",
        "isn't"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ]
    },
@@ -1957,7 +1963,7 @@ const EXAMS = [
        "a",
        "have"
       ],
-      "ans": "My uncle doesn't have a car."
+      "_a": "Ik15IHVuY2xlIGRvZXNuJ3QgaGF2ZSBhIGNhci4i"
      },
      {
       "words": [
@@ -1967,7 +1973,7 @@ const EXAMS = [
        "tidy",
        "to"
       ],
-      "ans": "Mom wants to tidy the lounge."
+      "_a": "Ik1vbSB3YW50cyB0byB0aWR5IHRoZSBsb3VuZ2UuIg=="
      }
     ]
    },
@@ -1985,7 +1991,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Dear Ramy, scribes in Ancient Egypt were important people. They used to write down everything in hieroglyphs. These were pictures and symbols. They wrote on stone and on papyrus. Your friend, Osama"
+      "_a": "IkRlYXIgUmFteSwgc2NyaWJlcyBpbiBBbmNpZW50IEVneXB0IHdlcmUgaW1wb3J0YW50IHBlb3BsZS4gVGhleSB1c2VkIHRvIHdyaXRlIGRvd24gZXZlcnl0aGluZyBpbiBoaWVyb2dseXBocy4gVGhlc2Ugd2VyZSBwaWN0dXJlcyBhbmQgc3ltYm9scy4gVGhleSB3cm90ZSBvbiBzdG9uZSBhbmQgb24gcGFweXJ1cy4gWW91ciBmcmllbmQsIE9zYW1hIg=="
      }
     ]
    }
@@ -2007,19 +2013,19 @@ const EXAMS = [
     "items": [
      {
       "q": "What does Hazem like doing?",
-      "ans": "He likes watching different kinds of birds."
+      "_a": "IkhlIGxpa2VzIHdhdGNoaW5nIGRpZmZlcmVudCBraW5kcyBvZiBiaXJkcy4i"
      },
      {
       "q": "What do the birds use their beaks for?",
-      "ans": "They use them to eat seeds, nuts and some even eat meat."
+      "_a": "IlRoZXkgdXNlIHRoZW0gdG8gZWF0IHNlZWRzLCBudXRzIGFuZCBzb21lIGV2ZW4gZWF0IG1lYXQuIg=="
      },
      {
       "q": "What is the biggest bird?",
-      "ans": "The ostrich is the biggest bird."
+      "_a": "IlRoZSBvc3RyaWNoIGlzIHRoZSBiaWdnZXN0IGJpcmQuIg=="
      },
      {
       "q": "What is the smallest bird?",
-      "ans": "The bee hummingbird is the smallest bird."
+      "_a": "IlRoZSBiZWUgaHVtbWluZ2JpcmQgaXMgdGhlIHNtYWxsZXN0IGJpcmQuIg=="
      }
     ]
    },
@@ -2038,19 +2044,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "five"
+      "_a": "ImZpdmUi"
      },
      {
       "n": 2,
-      "ans": "milk"
+      "_a": "Im1pbGsi"
      },
      {
       "n": 3,
-      "ans": "breathe"
+      "_a": "ImJyZWF0aGUi"
      },
      {
       "n": 4,
-      "ans": "beaks"
+      "_a": "ImJlYWtzIg=="
      }
     ]
    },
@@ -2069,7 +2075,7 @@ const EXAMS = [
        "90",
        "900"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "The underlined word \"dynasties\" means ...................................... .",
@@ -2079,7 +2085,7 @@ const EXAMS = [
        "families",
        "areas"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -2091,11 +2097,11 @@ const EXAMS = [
     "items": [
      {
       "q": "How do we know a lot about Ancient Egypt?",
-      "ans": "Because there were scribes who wrote everything down."
+      "_a": "IkJlY2F1c2UgdGhlcmUgd2VyZSBzY3JpYmVzIHdobyB3cm90ZSBldmVyeXRoaW5nIGRvd24uIg=="
      },
      {
       "q": "Where was Lower Egypt?",
-      "ans": "It was in the north."
+      "_a": "Ikl0IHdhcyBpbiB0aGUgbm9ydGguIg=="
      }
     ],
     "passage": "Egypt is a great country with a very long history. Because there were scribes, we knew a lot about Ancient Egyptians. Scribes worked for the ruling [[dynasties]] who controlled Egypt. Scribes used hieroglyphs, which were different pictures and symbols. They told us that people started to live near the Nile about nine thousand years ago. There were two separate areas in Egypt. Lower Egypt was in the north. Upper Egypt was in the south. Pharaoh Mena joined the two parts to make Egypt one powerful country."
@@ -2108,11 +2114,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Zeinab got off the bus and saw her grandparents.",
-      "ans": "F"
+      "_a": "IkYi"
      },
      {
       "q": "Zeinab's friends were clever and helpful.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -2131,7 +2137,7 @@ const EXAMS = [
        "touch",
        "smell"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -2150,7 +2156,7 @@ const EXAMS = [
        "Repetition",
        "Rhyme"
       ],
-      "ans": 3
+      "_a": "Mw=="
      },
      {
       "q": "The word \"spy\" rhymes with ...................................... .",
@@ -2160,7 +2166,7 @@ const EXAMS = [
        "leaf",
        "spot"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "In the poem \"Rain\", the rhyme pattern is ...................................... .",
@@ -2170,7 +2176,7 @@ const EXAMS = [
        "ABAB",
        "ABBA"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -2189,7 +2195,7 @@ const EXAMS = [
        "goes",
        "gone"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "In Ancient Egypt, scribes ...................................... with reed brushes and ink.",
@@ -2199,7 +2205,7 @@ const EXAMS = [
        "writes",
        "writing"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "The African elephant is ...................................... animal on land.",
@@ -2209,7 +2215,7 @@ const EXAMS = [
        "big",
        "as big"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "I live in this neighborhood. It's ...................................... .",
@@ -2219,7 +2225,7 @@ const EXAMS = [
        "mine",
        "you"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -2238,7 +2244,7 @@ const EXAMS = [
        "at",
        "always"
       ],
-      "ans": "I am always polite at school."
+      "_a": "IkkgYW0gYWx3YXlzIHBvbGl0ZSBhdCBzY2hvb2wuIg=="
      },
      {
       "words": [
@@ -2249,7 +2255,7 @@ const EXAMS = [
        "important",
        "Ancient"
       ],
-      "ans": "Music was important in Ancient Egypt."
+      "_a": "Ik11c2ljIHdhcyBpbXBvcnRhbnQgaW4gQW5jaWVudCBFZ3lwdC4i"
      }
     ]
    },
@@ -2267,7 +2273,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Reptiles are cold-blooded animals. They have scales on their bodies. They sit in the sun to keep warm. Most reptiles live on land and lay eggs. Some reptiles live in water."
+      "_a": "IlJlcHRpbGVzIGFyZSBjb2xkLWJsb29kZWQgYW5pbWFscy4gVGhleSBoYXZlIHNjYWxlcyBvbiB0aGVpciBib2RpZXMuIFRoZXkgc2l0IGluIHRoZSBzdW4gdG8ga2VlcCB3YXJtLiBNb3N0IHJlcHRpbGVzIGxpdmUgb24gbGFuZCBhbmQgbGF5IGVnZ3MuIFNvbWUgcmVwdGlsZXMgbGl2ZSBpbiB3YXRlci4i"
      }
     ]
    }
@@ -2289,19 +2295,19 @@ const EXAMS = [
     "items": [
      {
       "q": "Why do we use our senses?",
-      "ans": "To help us understand the world around us."
+      "_a": "IlRvIGhlbHAgdXMgdW5kZXJzdGFuZCB0aGUgd29ybGQgYXJvdW5kIHVzLiI="
      },
      {
       "q": "What do we use to see?",
-      "ans": "We use our eyes to see."
+      "_a": "IldlIHVzZSBvdXIgZXllcyB0byBzZWUuIg=="
      },
      {
       "q": "What organ helps us smell?",
-      "ans": "Our nose helps us smell."
+      "_a": "Ik91ciBub3NlIGhlbHBzIHVzIHNtZWxsLiI="
      },
      {
       "q": "What organ helps us feel?",
-      "ans": "Our skin helps us feel."
+      "_a": "Ik91ciBza2luIGhlbHBzIHVzIGZlZWwuIg=="
      }
     ]
    },
@@ -2320,19 +2326,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "combinations"
+      "_a": "ImNvbWJpbmF0aW9ucyI="
      },
      {
       "n": 2,
-      "ans": "mark"
+      "_a": "Im1hcmsi"
      },
      {
       "n": 3,
-      "ans": "touch"
+      "_a": "InRvdWNoIg=="
      },
      {
       "n": 4,
-      "ans": "invented"
+      "_a": "ImludmVudGVkIg=="
      }
     ]
    },
@@ -2351,7 +2357,7 @@ const EXAMS = [
        "lounge",
        "kitchen"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "Rasha doesn't like ...................................... .",
@@ -2361,7 +2367,7 @@ const EXAMS = [
        "basketball",
        "handball"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ]
    },
@@ -2373,11 +2379,11 @@ const EXAMS = [
     "items": [
      {
       "q": "What sport does Ramy want to practice?",
-      "ans": "He wants to practice football."
+      "_a": "IkhlIHdhbnRzIHRvIHByYWN0aWNlIGZvb3RiYWxsLiI="
      },
      {
       "q": "When don't they go to school?",
-      "ans": "They don't go to school on Fridays."
+      "_a": "IlRoZXkgZG9uJ3QgZ28gdG8gc2Nob29sIG9uIEZyaWRheXMuIg=="
      }
     ],
     "passage": "Hello, my name's Ramy. On Fridays, there is no school. My dad always says that we have to tidy our lounge before doing what we want to do. Sometimes I say, \"I want to practice football\". My sister Rasha looks disappointed because she doesn't like football. She would like to draw or paint a picture. Dad smiles and says we can all be happy by going to the park to play tennis and taking pencils and paper with us to draw, but first, we should tidy the lounge."
@@ -2390,11 +2396,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Grandpa was sad because he couldn't hear well.",
-      "ans": "F"
+      "_a": "IkYi"
      },
      {
       "q": "Lobna likes inventing things all the time.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -2413,7 +2419,7 @@ const EXAMS = [
        "cactus",
        "rose"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -2432,7 +2438,7 @@ const EXAMS = [
        "Rhyme",
        "Imagination"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "The words \"brown and furry\" are an example of ...................................... .",
@@ -2442,7 +2448,7 @@ const EXAMS = [
        "imagery",
        "repetition"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The line that uses repetition most clearly is ...................................... .",
@@ -2452,7 +2458,7 @@ const EXAMS = [
        "Blow, wind, blow!",
        "The rain falls softly"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -2471,7 +2477,7 @@ const EXAMS = [
        "hers",
        "his"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "There are forty students in ...................................... classroom.",
@@ -2481,7 +2487,7 @@ const EXAMS = [
        "my",
        "mine"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "...................................... you watch TV last night?",
@@ -2491,7 +2497,7 @@ const EXAMS = [
        "Did",
        "Doing"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "Children sometimes ...................................... unhealthy food.",
@@ -2501,7 +2507,7 @@ const EXAMS = [
        "eat",
        "eating"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -2520,7 +2526,7 @@ const EXAMS = [
        "She",
        "will"
       ],
-      "ans": "She will travel on a ship."
+      "_a": "IlNoZSB3aWxsIHRyYXZlbCBvbiBhIHNoaXAuIg=="
      },
      {
       "words": [
@@ -2531,7 +2537,7 @@ const EXAMS = [
        "lots",
        "traditional"
       ],
-      "ans": "Egypt has lots of traditional music."
+      "_a": "IkVneXB0IGhhcyBsb3RzIG9mIHRyYWRpdGlvbmFsIG11c2ljLiI="
      }
     ]
    },
@@ -2549,7 +2555,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Plants are green and useful. They have colorful flowers. Plants give us fresh air to breathe. They also give us food to eat. We should take care of plants every day."
+      "_a": "IlBsYW50cyBhcmUgZ3JlZW4gYW5kIHVzZWZ1bC4gVGhleSBoYXZlIGNvbG9yZnVsIGZsb3dlcnMuIFBsYW50cyBnaXZlIHVzIGZyZXNoIGFpciB0byBicmVhdGhlLiBUaGV5IGFsc28gZ2l2ZSB1cyBmb29kIHRvIGVhdC4gV2Ugc2hvdWxkIHRha2UgY2FyZSBvZiBwbGFudHMgZXZlcnkgZGF5LiI="
      }
     ]
    }
@@ -2571,19 +2577,19 @@ const EXAMS = [
     "items": [
      {
       "q": "What was the Happy Prince Statue made of?",
-      "ans": "It was made of gold."
+      "_a": "Ikl0IHdhcyBtYWRlIG9mIGdvbGQuIg=="
      },
      {
       "q": "Why was the Happy Prince sad when he looked at the city?",
-      "ans": "Because many people were poor and needed help."
+      "_a": "IkJlY2F1c2UgbWFueSBwZW9wbGUgd2VyZSBwb29yIGFuZCBuZWVkZWQgaGVscC4i"
      },
      {
       "q": "Where did the small bird rest?",
-      "ans": "It rested on the statue."
+      "_a": "Ikl0IHJlc3RlZCBvbiB0aGUgc3RhdHVlLiI="
      },
      {
       "q": "How did the bird help the poor people?",
-      "ans": "It gave the Prince's gold to families who needed food and clothes."
+      "_a": "Ikl0IGdhdmUgdGhlIFByaW5jZSdzIGdvbGQgdG8gZmFtaWxpZXMgd2hvIG5lZWRlZCBmb29kIGFuZCBjbG90aGVzLiI="
      }
     ]
    },
@@ -2602,19 +2608,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "transportation"
+      "_a": "InRyYW5zcG9ydGF0aW9uIg=="
      },
      {
       "n": 2,
-      "ans": "bus"
+      "_a": "ImJ1cyI="
      },
      {
       "n": 3,
-      "ans": "road"
+      "_a": "InJvYWQi"
      },
      {
       "n": 4,
-      "ans": "welcome"
+      "_a": "IndlbGNvbWUi"
      }
     ]
    },
@@ -2633,7 +2639,7 @@ const EXAMS = [
        "colors",
        "birds"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The opposite of the word \"darker\" is ...................................... .",
@@ -2643,7 +2649,7 @@ const EXAMS = [
        "taller",
        "older"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -2655,11 +2661,11 @@ const EXAMS = [
     "items": [
      {
       "q": "How many primary colors are there?",
-      "ans": "There are three primary colors."
+      "_a": "IlRoZXJlIGFyZSB0aHJlZSBwcmltYXJ5IGNvbG9ycy4i"
      },
      {
       "q": "What makes a color darker?",
-      "ans": "Adding black makes a color darker."
+      "_a": "IkFkZGluZyBibGFjayBtYWtlcyBhIGNvbG9yIGRhcmtlci4i"
      }
     ],
     "passage": "Primary colors are red, yellow and blue. We can't make these colors by mixing other colors. We make secondary colors by mixing the three primary colors in different amounts. For example, we can mix red and yellow to make orange. Adding black to a color makes it darker, and adding white makes it lighter."
@@ -2672,11 +2678,11 @@ const EXAMS = [
     "items": [
      {
       "q": "The Khayameya School is going to Aswan and Port Said.",
-      "ans": "F"
+      "_a": "IkYi"
      },
      {
       "q": "Zeinab likes the Khayameya design with flowers best.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -2695,7 +2701,7 @@ const EXAMS = [
        "cotton",
        "fiber"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -2714,7 +2720,7 @@ const EXAMS = [
        "rhyme",
        "describe"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "The words ...................................... rhyme.",
@@ -2724,7 +2730,7 @@ const EXAMS = [
        "butterfly / furry",
        "walk / spot"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "A rhyme pattern shows us ...................................... .",
@@ -2734,7 +2740,7 @@ const EXAMS = [
        "which lines rhyme",
        "the title of a poem"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -2753,7 +2759,7 @@ const EXAMS = [
        "go",
        "goes"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "A blue whale is bigger ...................................... a shark.",
@@ -2763,7 +2769,7 @@ const EXAMS = [
        "that",
        "than"
       ],
-      "ans": 3
+      "_a": "Mw=="
      },
      {
       "q": "Adam presented ...................................... project to the class.",
@@ -2773,7 +2779,7 @@ const EXAMS = [
        "their",
        "hers"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Scribes ...................................... for the ruling dynasties.",
@@ -2783,7 +2789,7 @@ const EXAMS = [
        "works",
        "working"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -2802,7 +2808,7 @@ const EXAMS = [
        "can",
        "renewable resources"
       ],
-      "ans": "We can make electricity from renewable resources."
+      "_a": "IldlIGNhbiBtYWtlIGVsZWN0cmljaXR5IGZyb20gcmVuZXdhYmxlIHJlc291cmNlcy4i"
      },
      {
       "words": [
@@ -2815,7 +2821,7 @@ const EXAMS = [
        "is",
        "mammal"
       ],
-      "ans": "The biggest animal on land is a mammal."
+      "_a": "IlRoZSBiaWdnZXN0IGFuaW1hbCBvbiBsYW5kIGlzIGEgbWFtbWFsLiI="
      }
     ]
    },
@@ -2833,7 +2839,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Dear Esraa, I read a story about a scientist. He went on a journey to a volcano. He walked underground and saw rocks and water. The story was very exciting. Your friend, Amira"
+      "_a": "IkRlYXIgRXNyYWEsIEkgcmVhZCBhIHN0b3J5IGFib3V0IGEgc2NpZW50aXN0LiBIZSB3ZW50IG9uIGEgam91cm5leSB0byBhIHZvbGNhbm8uIEhlIHdhbGtlZCB1bmRlcmdyb3VuZCBhbmQgc2F3IHJvY2tzIGFuZCB3YXRlci4gVGhlIHN0b3J5IHdhcyB2ZXJ5IGV4Y2l0aW5nLiBZb3VyIGZyaWVuZCwgQW1pcmEi"
      }
     ]
    }
@@ -2855,19 +2861,19 @@ const EXAMS = [
     "items": [
      {
       "q": "What day is it?",
-      "ans": "It's Saturday."
+      "_a": "Ikl0J3MgU2F0dXJkYXkuIg=="
      },
      {
       "q": "What room does mom want to tidy?",
-      "ans": "She wants to tidy the lounge."
+      "_a": "IlNoZSB3YW50cyB0byB0aWR5IHRoZSBsb3VuZ2UuIg=="
      },
      {
       "q": "Where does Adam want to play?",
-      "ans": "He wants to play in the park."
+      "_a": "IkhlIHdhbnRzIHRvIHBsYXkgaW4gdGhlIHBhcmsuIg=="
      },
      {
       "q": "What would Ramy like to do?",
-      "ans": "He would like to draw or paint a picture."
+      "_a": "IkhlIHdvdWxkIGxpa2UgdG8gZHJhdyBvciBwYWludCBhIHBpY3R1cmUuIg=="
      }
     ]
    },
@@ -2886,19 +2892,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "crafts"
+      "_a": "ImNyYWZ0cyI="
      },
      {
       "n": 2,
-      "ans": "makers"
+      "_a": "Im1ha2VycyI="
      },
      {
       "n": 3,
-      "ans": "occasions"
+      "_a": "Im9jY2FzaW9ucyI="
      },
      {
       "n": 4,
-      "ans": "stores"
+      "_a": "InN0b3JlcyI="
      }
     ]
    },
@@ -2917,7 +2923,7 @@ const EXAMS = [
        "Scribes",
        "Pyramids"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The word \"hieroglyphs\" means ...................................... .",
@@ -2927,7 +2933,7 @@ const EXAMS = [
        "a type of temple",
        "a title given to rulers"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -2939,11 +2945,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Where did Egyptians carve hieroglyphs?",
-      "ans": "They carved them on stone monuments and the walls of a tomb."
+      "_a": "IlRoZXkgY2FydmVkIHRoZW0gb24gc3RvbmUgbW9udW1lbnRzIGFuZCB0aGUgd2FsbHMgb2YgYSB0b21iLiI="
      },
      {
       "q": "How did their writing help?",
-      "ans": "It helped keep the stories and laws for future generations."
+      "_a": "Ikl0IGhlbHBlZCBrZWVwIHRoZSBzdG9yaWVzIGFuZCBsYXdzIGZvciBmdXR1cmUgZ2VuZXJhdGlvbnMuIg=="
      }
     ],
     "passage": "In ancient Egypt, a scribe was an important person whose job was to write down information. They used a system of writing called hieroglyphs. These symbols were pictures that stood for sounds or words. Egyptians carved hieroglyphs on stone monuments and the walls of a tomb to record history and prayers. Being a scribe was hard work, but it was a great honour. Their writing helped keep the stories and laws for future generations."
@@ -2956,11 +2962,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Doha makes amazing art.",
-      "ans": "T"
+      "_a": "IlQi"
      },
      {
       "q": "Grandpa is sad because he can't hear well now.",
-      "ans": "F"
+      "_a": "IkYi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -2979,7 +2985,7 @@ const EXAMS = [
        "string",
        "yarn"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -2998,7 +3004,7 @@ const EXAMS = [
        "wind",
        "find"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "In a rhyme scheme, the same letters show ...................................... sounds.",
@@ -3008,7 +3014,7 @@ const EXAMS = [
        "rhyming",
        "strong"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The pair of words that doesn't rhyme is ...................................... .",
@@ -3018,7 +3024,7 @@ const EXAMS = [
        "here / hear",
        "walk / stalk"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -3037,7 +3043,7 @@ const EXAMS = [
        "yours",
        "mine"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The old man moves ...................................... the young man.",
@@ -3047,7 +3053,7 @@ const EXAMS = [
        "slower than",
        "as slow"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "...................................... he eat healthy food?",
@@ -3057,7 +3063,7 @@ const EXAMS = [
        "Do",
        "Is"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "The farmer ...................................... five sheep.",
@@ -3067,7 +3073,7 @@ const EXAMS = [
        "having",
        "are"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -3087,7 +3093,7 @@ const EXAMS = [
        "sea",
        "lives"
       ],
-      "ans": "The blue whale lives in the sea."
+      "_a": "IlRoZSBibHVlIHdoYWxlIGxpdmVzIGluIHRoZSBzZWEuIg=="
      },
      {
       "words": [
@@ -3098,7 +3104,7 @@ const EXAMS = [
        "the",
        "yesterday"
       ],
-      "ans": "She went to the zoo yesterday."
+      "_a": "IlNoZSB3ZW50IHRvIHRoZSB6b28geWVzdGVyZGF5LiI="
      }
     ]
    },
@@ -3116,7 +3122,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "We know about the history of Egypt from the scribes. They used to write down everything in hieroglyphs, which are pictures or symbols. We can still see them in tombs and museums today."
+      "_a": "IldlIGtub3cgYWJvdXQgdGhlIGhpc3Rvcnkgb2YgRWd5cHQgZnJvbSB0aGUgc2NyaWJlcy4gVGhleSB1c2VkIHRvIHdyaXRlIGRvd24gZXZlcnl0aGluZyBpbiBoaWVyb2dseXBocywgd2hpY2ggYXJlIHBpY3R1cmVzIG9yIHN5bWJvbHMuIFdlIGNhbiBzdGlsbCBzZWUgdGhlbSBpbiB0b21icyBhbmQgbXVzZXVtcyB0b2RheS4i"
      }
     ]
    }
@@ -3138,19 +3144,19 @@ const EXAMS = [
     "items": [
      {
       "q": "What happens when we breathe?",
-      "ans": "Air goes through our nose to our lungs, and oxygen passes into the blood."
+      "_a": "IkFpciBnb2VzIHRocm91Z2ggb3VyIG5vc2UgdG8gb3VyIGx1bmdzLCBhbmQgb3h5Z2VuIHBhc3NlcyBpbnRvIHRoZSBibG9vZC4i"
      },
      {
       "q": "What does the heart do?",
-      "ans": "It pumps blood around the body."
+      "_a": "Ikl0IHB1bXBzIGJsb29kIGFyb3VuZCB0aGUgYm9keS4i"
      },
      {
       "q": "What does our skeleton give us?",
-      "ans": "It makes us strong and protects our organs."
+      "_a": "Ikl0IG1ha2VzIHVzIHN0cm9uZyBhbmQgcHJvdGVjdHMgb3VyIG9yZ2Fucy4i"
      },
      {
       "q": "What do muscles attached to bones help us do?",
-      "ans": "They help us move."
+      "_a": "IlRoZXkgaGVscCB1cyBtb3ZlLiI="
      }
     ]
    },
@@ -3169,19 +3175,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "flat"
+      "_a": "ImZsYXQi"
      },
      {
       "n": 2,
-      "ans": "stems"
+      "_a": "InN0ZW1zIg=="
      },
      {
       "n": 3,
-      "ans": "spread"
+      "_a": "InNwcmVhZCI="
      },
      {
       "n": 4,
-      "ans": "pretty"
+      "_a": "InByZXR0eSI="
      }
     ]
    },
@@ -3200,7 +3206,7 @@ const EXAMS = [
        "nose",
        "heart"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "...................................... invented Braille.",
@@ -3210,7 +3216,7 @@ const EXAMS = [
        "Louis Braille",
        "A blind reader"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -3222,11 +3228,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Which senses do we use to see and hear?",
-      "ans": "We use our eyes to see and our ears to hear."
+      "_a": "IldlIHVzZSBvdXIgZXllcyB0byBzZWUgYW5kIG91ciBlYXJzIHRvIGhlYXIuIg=="
      },
      {
       "q": "How do blind people read Braille?",
-      "ans": "They use their fingers to touch the dots and understand their meaning."
+      "_a": "IlRoZXkgdXNlIHRoZWlyIGZpbmdlcnMgdG8gdG91Y2ggdGhlIGRvdHMgYW5kIHVuZGVyc3RhbmQgdGhlaXIgbWVhbmluZy4i"
      }
     ],
     "passage": "Our senses help us understand the world. We see with our eyes, hear with our ears, smell with our noses, taste with our tongues, and feel with our skin. Our senses work all the time and take in a lot of information. Some people cannot see or hear, so they communicate in different ways. Deaf people can learn sign language, which has different versions around the world. Blind people can read Braille, a code of dots invented by Louis Braille."
@@ -3239,11 +3245,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Grandpa is sad because he can't hear well now.",
-      "ans": "F"
+      "_a": "IkYi"
      },
      {
       "q": "Zeinab traveled to her grandparent's house by bus.",
-      "ans": "F"
+      "_a": "IkYi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -3262,7 +3268,7 @@ const EXAMS = [
        "uncle",
        "teacher"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -3281,7 +3287,7 @@ const EXAMS = [
        "Imagery",
        "Repetition"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "The words \"fields and trees\" are examples of ...................................... .",
@@ -3291,7 +3297,7 @@ const EXAMS = [
        "repetition",
        "personification"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "The word \"rain\" is an example of ...................................... in the poem.",
@@ -3301,7 +3307,7 @@ const EXAMS = [
        "rhyme",
        "game"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -3320,7 +3326,7 @@ const EXAMS = [
        "plays",
        "are playing"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "I always ...................................... my lunch with my family.",
@@ -3330,7 +3336,7 @@ const EXAMS = [
        "had",
        "having"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "What ...................................... our brain control?",
@@ -3340,7 +3346,7 @@ const EXAMS = [
        "did",
        "is"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "We ...................................... like going to the park in winter.",
@@ -3350,7 +3356,7 @@ const EXAMS = [
        "isn't",
        "don't"
       ],
-      "ans": 3
+      "_a": "Mw=="
      }
     ]
    },
@@ -3370,7 +3376,7 @@ const EXAMS = [
        "a",
        "quietly"
       ],
-      "ans": "Alice was sitting quietly by a river."
+      "_a": "IkFsaWNlIHdhcyBzaXR0aW5nIHF1aWV0bHkgYnkgYSByaXZlci4i"
      },
      {
       "words": [
@@ -3381,7 +3387,7 @@ const EXAMS = [
        "good",
        "for"
       ],
-      "ans": "Mental activities are good for our brain."
+      "_a": "Ik1lbnRhbCBhY3Rpdml0aWVzIGFyZSBnb29kIGZvciBvdXIgYnJhaW4uIg=="
      }
     ]
    },
@@ -3399,7 +3405,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "The human body is amazing. Our bones and muscles help us move. The digestive system breaks down food and gives us energy. The heart pumps blood to all parts of the body. These systems keep us healthy and active every day."
+      "_a": "IlRoZSBodW1hbiBib2R5IGlzIGFtYXppbmcuIE91ciBib25lcyBhbmQgbXVzY2xlcyBoZWxwIHVzIG1vdmUuIFRoZSBkaWdlc3RpdmUgc3lzdGVtIGJyZWFrcyBkb3duIGZvb2QgYW5kIGdpdmVzIHVzIGVuZXJneS4gVGhlIGhlYXJ0IHB1bXBzIGJsb29kIHRvIGFsbCBwYXJ0cyBvZiB0aGUgYm9keS4gVGhlc2Ugc3lzdGVtcyBrZWVwIHVzIGhlYWx0aHkgYW5kIGFjdGl2ZSBldmVyeSBkYXkuIg=="
      }
     ]
    }
@@ -3421,19 +3427,19 @@ const EXAMS = [
     "items": [
      {
       "q": "Why is teamwork important?",
-      "ans": "Because it is very important for the success of a project."
+      "_a": "IkJlY2F1c2UgaXQgaXMgdmVyeSBpbXBvcnRhbnQgZm9yIHRoZSBzdWNjZXNzIG9mIGEgcHJvamVjdC4i"
      },
      {
       "q": "What should team members share with each other?",
-      "ans": "They should share their ideas and feelings."
+      "_a": "IlRoZXkgc2hvdWxkIHNoYXJlIHRoZWlyIGlkZWFzIGFuZCBmZWVsaW5ncy4i"
      },
      {
       "q": "How should you treat other team members?",
-      "ans": "We should be polite and sensitive to others."
+      "_a": "IldlIHNob3VsZCBiZSBwb2xpdGUgYW5kIHNlbnNpdGl2ZSB0byBvdGhlcnMuIg=="
      },
      {
       "q": "What should you do if your role is difficult?",
-      "ans": "You should ask for help."
+      "_a": "IllvdSBzaG91bGQgYXNrIGZvciBoZWxwLiI="
      }
     ]
    },
@@ -3452,19 +3458,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "part"
+      "_a": "InBhcnQi"
      },
      {
       "n": 2,
-      "ans": "practice"
+      "_a": "InByYWN0aWNlIg=="
      },
      {
       "n": 3,
-      "ans": "citizenship"
+      "_a": "ImNpdGl6ZW5zaGlwIg=="
      },
      {
       "n": 4,
-      "ans": "behaving"
+      "_a": "ImJlaGF2aW5nIg=="
      }
     ]
    },
@@ -3483,7 +3489,7 @@ const EXAMS = [
        "drums and clapping",
        "electric guitars"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Saidi music uses ...................................... .",
@@ -3493,7 +3499,7 @@ const EXAMS = [
        "only the shabbaba and the rebaba",
        "electric guitars and keyboards"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ]
    },
@@ -3505,11 +3511,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Where does Saidi music come from?",
-      "ans": "It comes from Upper Egypt."
+      "_a": "Ikl0IGNvbWVzIGZyb20gVXBwZXIgRWd5cHQuIg=="
      },
      {
       "q": "What are two important parts of Nubian music?",
-      "ans": "Clapping and drumming."
+      "_a": "IkNsYXBwaW5nIGFuZCBkcnVtbWluZy4i"
      }
     ],
     "passage": "Egypt has lots of traditional folk music, with different styles from different parts of the country. Folk musicians from Upper Egypt play Saidi music, which uses string instruments like violins and wind instruments like the oboe. Singing and drumming are also a key part. Farther south is Nubian music, where clapping and drumming are important. Nubian music is now popular all over Egypt and is sometimes mixed with modern styles. Bedouin music includes singing, and its most popular instruments are the shabbaba and the rebaba. Bedouin songs are usually about special events."
@@ -3522,11 +3528,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Grandpa always wanted to be an artisan.",
-      "ans": "T"
+      "_a": "IlQi"
      },
      {
       "q": "Zeinab's friend Lobna likes inventing things.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -3545,7 +3551,7 @@ const EXAMS = [
        "hands",
        "legs"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -3564,7 +3570,7 @@ const EXAMS = [
        "middle",
        "plot"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "The words \"die\" and ...................................... rhyme.",
@@ -3574,7 +3580,7 @@ const EXAMS = [
        "fly",
        "furry"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The words \"trees\" and \"leaves\" ...................................... .",
@@ -3584,7 +3590,7 @@ const EXAMS = [
        "are repeated",
        "are opposite"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -3603,7 +3609,7 @@ const EXAMS = [
        "his",
        "its"
       ],
-      "ans": 3
+      "_a": "Mw=="
      },
      {
       "q": "Those are Rasha's books. They're ...................................... .",
@@ -3613,7 +3619,7 @@ const EXAMS = [
        "hers",
        "ours"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "They ...................................... control all the countries around it.",
@@ -3623,7 +3629,7 @@ const EXAMS = [
        "wasn't",
        "aren't"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Ancient Egyptians ...................................... in hieroglyphs.",
@@ -3633,7 +3639,7 @@ const EXAMS = [
        "wrote",
        "writes"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -3653,7 +3659,7 @@ const EXAMS = [
        "the",
        "in"
       ],
-      "ans": "A tired bird arrived in the city."
+      "_a": "IkEgdGlyZWQgYmlyZCBhcnJpdmVkIGluIHRoZSBjaXR5LiI="
      },
      {
       "words": [
@@ -3664,7 +3670,7 @@ const EXAMS = [
        "for",
        "many years"
       ],
-      "ans": "Important dynasties controlled Egypt for many years."
+      "_a": "IkltcG9ydGFudCBkeW5hc3RpZXMgY29udHJvbGxlZCBFZ3lwdCBmb3IgbWFueSB5ZWFycy4i"
      }
     ]
    },
@@ -3682,7 +3688,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "Folk dancing in Egypt has a long history. Dancers move to the rhythm of drums and folk music. They wear traditional costumes with bright colors. Folk dancing is a traditional art that Egyptian people still love today."
+      "_a": "IkZvbGsgZGFuY2luZyBpbiBFZ3lwdCBoYXMgYSBsb25nIGhpc3RvcnkuIERhbmNlcnMgbW92ZSB0byB0aGUgcmh5dGhtIG9mIGRydW1zIGFuZCBmb2xrIG11c2ljLiBUaGV5IHdlYXIgdHJhZGl0aW9uYWwgY29zdHVtZXMgd2l0aCBicmlnaHQgY29sb3JzLiBGb2xrIGRhbmNpbmcgaXMgYSB0cmFkaXRpb25hbCBhcnQgdGhhdCBFZ3lwdGlhbiBwZW9wbGUgc3RpbGwgbG92ZSB0b2RheS4i"
      }
     ]
    }
@@ -3704,19 +3710,19 @@ const EXAMS = [
     "items": [
      {
       "q": "What do UX designers make sure of?",
-      "ans": "They make technology safe and friendly for users."
+      "_a": "IlRoZXkgbWFrZSB0ZWNobm9sb2d5IHNhZmUgYW5kIGZyaWVuZGx5IGZvciB1c2Vycy4i"
      },
      {
       "q": "What do VR developers create?",
-      "ans": "They create virtual worlds for games, museums, and universities."
+      "_a": "IlRoZXkgY3JlYXRlIHZpcnR1YWwgd29ybGRzIGZvciBnYW1lcywgbXVzZXVtcywgYW5kIHVuaXZlcnNpdGllcy4i"
      },
      {
       "q": "What do robotics engineers do?",
-      "ans": "They design and test robots."
+      "_a": "IlRoZXkgZGVzaWduIGFuZCB0ZXN0IHJvYm90cy4i"
      },
      {
       "q": "What jobs will robots do in the future?",
-      "ans": "They will do dangerous or difficult jobs for humans."
+      "_a": "IlRoZXkgd2lsbCBkbyBkYW5nZXJvdXMgb3IgZGlmZmljdWx0IGpvYnMgZm9yIGh1bWFucy4i"
      }
     ]
    },
@@ -3735,19 +3741,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "vacation"
+      "_a": "InZhY2F0aW9uIg=="
      },
      {
       "n": 2,
-      "ans": "van"
+      "_a": "InZhbiI="
      },
      {
       "n": 3,
-      "ans": "temples"
+      "_a": "InRlbXBsZXMi"
      },
      {
       "n": 4,
-      "ans": "archeology"
+      "_a": "ImFyY2hlb2xvZ3ki"
      }
     ]
    },
@@ -3766,7 +3772,7 @@ const EXAMS = [
        "a search engine for children",
        "a specific word"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "We should ...................................... to get very specific results.",
@@ -3776,7 +3782,7 @@ const EXAMS = [
        "put quotation marks around the words",
        "use search engines for children"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -3788,20 +3794,13 @@ const EXAMS = [
     "items": [
      {
       "q": "What can you do to search safely?",
-      "ans": "Use the safe search option in your browser or search engines made for children, and add \"for kids\" to your search words.",
-      "alts": [
-       "use the safe search option",
-       "use search engines made for children",
-       "use safe search"
-      ]
+      "_a": "IlVzZSB0aGUgc2FmZSBzZWFyY2ggb3B0aW9uIGluIHlvdXIgYnJvd3NlciBvciBzZWFyY2ggZW5naW5lcyBtYWRlIGZvciBjaGlsZHJlbiwgYW5kIGFkZCBcImZvciBraWRzXCIgdG8geW91ciBzZWFyY2ggd29yZHMuIg==",
+      "_t": "WyJ1c2UgdGhlIHNhZmUgc2VhcmNoIG9wdGlvbiIsICJ1c2Ugc2VhcmNoIGVuZ2luZXMgbWFkZSBmb3IgY2hpbGRyZW4iLCAidXNlIHNhZmUgc2VhcmNoIl0="
      },
      {
       "q": "What should you type to find information about high-speed trains for children?",
-      "ans": "You should type \"high-speed trains for kids\".",
-      "alts": [
-       "high-speed trains for kids",
-       "high speed trains for kids"
-      ]
+      "_a": "IllvdSBzaG91bGQgdHlwZSBcImhpZ2gtc3BlZWQgdHJhaW5zIGZvciBraWRzXCIuIg==",
+      "_t": "WyJoaWdoLXNwZWVkIHRyYWlucyBmb3Iga2lkcyIsICJoaWdoIHNwZWVkIHRyYWlucyBmb3Iga2lkcyJd"
      }
     ],
     "passage": "Most people use search engines to find information online, but they work better when we help them. To search safely, use the safe search option in your browser or use search engines made for children. You can add \"for kids\" to your search words. When results appear, ignore the ads, which often say \"sponsor.\" Read the options in the search box and choose the one you need. Finally, use specific words, and put quotation marks around them for very specific results."
@@ -3814,11 +3813,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Grandpa designs and measures the patterns.",
-      "ans": "T"
+      "_a": "IlQi"
      },
      {
       "q": "The Khayameya School is going to travel all around Egypt.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -3837,7 +3836,7 @@ const EXAMS = [
        "Egypt",
        "Greece"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -3856,7 +3855,7 @@ const EXAMS = [
        "difficult",
        "ugly"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "To repeat a word means to say it ...................................... .",
@@ -3866,7 +3865,7 @@ const EXAMS = [
        "more than once",
        "rarely"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The words \"trees\", \"flowers\" and \"leaves\" help us ...................................... the windy day.",
@@ -3876,7 +3875,7 @@ const EXAMS = [
        "cover",
        "bring"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -3895,7 +3894,7 @@ const EXAMS = [
        "am",
        "doesn't"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "We will ...................................... fun during the trip.",
@@ -3905,7 +3904,7 @@ const EXAMS = [
        "had",
        "have"
       ],
-      "ans": 3
+      "_a": "Mw=="
      },
      {
       "q": "Next week, the weather ...................................... nice.",
@@ -3915,7 +3914,7 @@ const EXAMS = [
        "are",
        "will be"
       ],
-      "ans": 3
+      "_a": "Mw=="
      },
      {
       "q": "...................................... humans live on or travel to another planet one day?",
@@ -3925,7 +3924,7 @@ const EXAMS = [
        "Will",
        "Are"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -3945,7 +3944,7 @@ const EXAMS = [
        "Suez",
        "the"
       ],
-      "ans": "The ships are going along the Suez Canal."
+      "_a": "IlRoZSBzaGlwcyBhcmUgZ29pbmcgYWxvbmcgdGhlIFN1ZXogQ2FuYWwuIg=="
      },
      {
       "words": [
@@ -3957,7 +3956,7 @@ const EXAMS = [
        "password",
        "to"
       ],
-      "ans": "It's important to create a strong password."
+      "_a": "Ikl0J3MgaW1wb3J0YW50IHRvIGNyZWF0ZSBhIHN0cm9uZyBwYXNzd29yZC4i"
      }
     ]
    },
@@ -3975,7 +3974,7 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "There are many types of transportation. The electric train is fast and clean. Planes travel long distances in a short time. Modern transportation makes travel easier for everyone."
+      "_a": "IlRoZXJlIGFyZSBtYW55IHR5cGVzIG9mIHRyYW5zcG9ydGF0aW9uLiBUaGUgZWxlY3RyaWMgdHJhaW4gaXMgZmFzdCBhbmQgY2xlYW4uIFBsYW5lcyB0cmF2ZWwgbG9uZyBkaXN0YW5jZXMgaW4gYSBzaG9ydCB0aW1lLiBNb2Rlcm4gdHJhbnNwb3J0YXRpb24gbWFrZXMgdHJhdmVsIGVhc2llciBmb3IgZXZlcnlvbmUuIg=="
      }
     ]
    }
@@ -3997,19 +3996,19 @@ const EXAMS = [
     "items": [
      {
       "q": "Why are computers important today?",
-      "ans": "Because they play a very important role in our lives."
+      "_a": "IkJlY2F1c2UgdGhleSBwbGF5IGEgdmVyeSBpbXBvcnRhbnQgcm9sZSBpbiBvdXIgbGl2ZXMuIg=="
      },
      {
       "q": "What can you do with a computer?",
-      "ans": "You can find information, buy and sell things, and send emails to people."
+      "_a": "IllvdSBjYW4gZmluZCBpbmZvcm1hdGlvbiwgYnV5IGFuZCBzZWxsIHRoaW5ncywgYW5kIHNlbmQgZW1haWxzIHRvIHBlb3BsZS4i"
      },
      {
       "q": "What do some women use computers for?",
-      "ans": "They use them to search for recipes and cooking ideas."
+      "_a": "IlRoZXkgdXNlIHRoZW0gdG8gc2VhcmNoIGZvciByZWNpcGVzIGFuZCBjb29raW5nIGlkZWFzLiI="
      },
      {
       "q": "What do developers use computers for?",
-      "ans": "They design websites on computers."
+      "_a": "IlRoZXkgZGVzaWduIHdlYnNpdGVzIG9uIGNvbXB1dGVycy4i"
      }
     ]
    },
@@ -4028,19 +4027,19 @@ const EXAMS = [
     "items": [
      {
       "n": 1,
-      "ans": "warm-blooded"
+      "_a": "Indhcm0tYmxvb2RlZCI="
      },
      {
       "n": 2,
-      "ans": "birth"
+      "_a": "ImJpcnRoIg=="
      },
      {
       "n": 3,
-      "ans": "Humans"
+      "_a": "Ikh1bWFucyI="
      },
      {
       "n": 4,
-      "ans": "Bats"
+      "_a": "IkJhdHMi"
      }
     ]
    },
@@ -4059,7 +4058,7 @@ const EXAMS = [
        "late",
        "coldly"
       ],
-      "ans": 2
+      "_a": "Mg=="
      },
      {
       "q": "The mother enjoys ...................................... in the evening.",
@@ -4069,7 +4068,7 @@ const EXAMS = [
        "watching her favorite movies",
        "cleaning the house"
       ],
-      "ans": 2
+      "_a": "Mg=="
      }
     ]
    },
@@ -4081,11 +4080,11 @@ const EXAMS = [
     "items": [
      {
       "q": "What does the mother prepare for the children to take to school?",
-      "ans": "She prepares the sandwiches."
+      "_a": "IlNoZSBwcmVwYXJlcyB0aGUgc2FuZHdpY2hlcy4i"
      },
      {
       "q": "What does the mother do after she comes back from shopping?",
-      "ans": "She cooks the food for dinner and washes the clothes."
+      "_a": "IlNoZSBjb29rcyB0aGUgZm9vZCBmb3IgZGlubmVyIGFuZCB3YXNoZXMgdGhlIGNsb3RoZXMuIg=="
      }
     ],
     "passage": "My mom gets up early and helps us until we go to school. She prepares the sandwiches which we take with us to school. She makes the beds and cleans the house. Then, she goes shopping to buy our needs. When she comes back, she cooks the food for dinner and washes the clothes. In the evening, she enjoys watching her favorite movies. Sometimes, she goes out to visit her friends or meet them at the club."
@@ -4098,11 +4097,11 @@ const EXAMS = [
     "items": [
      {
       "q": "Zeinab went to grandpa's house by bus.",
-      "ans": "F"
+      "_a": "IkYi"
      },
      {
       "q": "Grandpa was one of the Tent Makers.",
-      "ans": "T"
+      "_a": "IlQi"
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -4121,7 +4120,7 @@ const EXAMS = [
        "wood",
        "cars"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ],
     "note": "الأسئلة دي عن قصة The Reader اللي قرأتها — افتكر أحداث القصة."
@@ -4140,7 +4139,7 @@ const EXAMS = [
        "describing a picture",
        "writing a poem"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "The words that rhyme are ...................................... .",
@@ -4150,7 +4149,7 @@ const EXAMS = [
        "not / plant",
        "hurry / come"
       ],
-      "ans": 0
+      "_a": "MA=="
      },
      {
       "q": "A rhyme is when words have the same ...................................... .",
@@ -4160,7 +4159,7 @@ const EXAMS = [
        "spelling",
        "setting"
       ],
-      "ans": 1
+      "_a": "MQ=="
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -4179,7 +4178,7 @@ const EXAMS = [
        "theirs",
        "hers"
       ],
-      "ans": 3
+      "_a": "Mw=="
      },
      {
       "q": "Giraffes are ...................................... animals in the world.",
@@ -4189,7 +4188,7 @@ const EXAMS = [
        "tall",
        "taller than"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "...................................... you have an interview tomorrow?",
@@ -4199,7 +4198,7 @@ const EXAMS = [
        "Does",
        "Is"
       ],
-      "ans": 1
+      "_a": "MQ=="
      },
      {
       "q": "Adam ...................................... healthy food every day.",
@@ -4209,7 +4208,7 @@ const EXAMS = [
        "eating",
        "ate"
       ],
-      "ans": 0
+      "_a": "MA=="
      }
     ]
    },
@@ -4228,7 +4227,7 @@ const EXAMS = [
        "feathers",
        "and"
       ],
-      "ans": "Birds have wings, feathers and beaks."
+      "_a": "IkJpcmRzIGhhdmUgd2luZ3MsIGZlYXRoZXJzIGFuZCBiZWFrcy4i"
      },
      {
       "words": [
@@ -4239,7 +4238,7 @@ const EXAMS = [
        "use",
        "sunlight"
       ],
-      "ans": "We use solar panels to collect sunlight."
+      "_a": "IldlIHVzZSBzb2xhciBwYW5lbHMgdG8gY29sbGVjdCBzdW5saWdodC4i"
      }
     ]
    },
@@ -4257,13 +4256,20 @@ const EXAMS = [
     ],
     "items": [
      {
-      "ans": "We learn about Ancient Egypt from the scribes. They wrote down everything in hieroglyphs. We can see hieroglyphs today in tombs and temples. Museums also keep many things from Ancient Egypt."
+      "_a": "IldlIGxlYXJuIGFib3V0IEFuY2llbnQgRWd5cHQgZnJvbSB0aGUgc2NyaWJlcy4gVGhleSB3cm90ZSBkb3duIGV2ZXJ5dGhpbmcgaW4gaGllcm9nbHlwaHMuIFdlIGNhbiBzZWUgaGllcm9nbHlwaHMgdG9kYXkgaW4gdG9tYnMgYW5kIHRlbXBsZXMuIE11c2V1bXMgYWxzbyBrZWVwIG1hbnkgdGhpbmdzIGZyb20gQW5jaWVudCBFZ3lwdC4i"
      }
     ]
    }
   ]
  }
 ];
+(function(){ const dec=s=>JSON.parse(decodeURIComponent(escape(atob(s))));
+  EXAMS.forEach(e=>e.sections.forEach(s=>s.items.forEach(it=>{
+    if(it._a!=null){ it.ans=dec(it._a); delete it._a; }
+    if(it._t!=null){ it.alts=dec(it._t); delete it._t; }
+  })));
+})();
+
 
 </script>
 <script>
@@ -4524,7 +4530,8 @@ function quizScreen(){
   if(!state.revealed) state.revealed={};
   const revealed = !!state.revealed[cur.key];
   const curAns = (s.t==="order" && Array.isArray(val)) ? val.map(i=>it.words[i]).join(" ") : val;
-  const showAns = revealed && answerIsWrong(s, it, curAns);
+  const TYPED = new Set(["open","script","para","box","listen","letters","copy"]);
+  const showAns = revealed && !TYPED.has(s.t) && answerIsWrong(s, it, curAns);
   const pct = Math.round((state.i)/items.length*100);
 
   let body = "";
@@ -4624,7 +4631,7 @@ function quizScreen(){
   const inp = $("#ans");
   if(inp){
     inp.addEventListener("input", e=>set(e.target.value));
-    if(s.t!=="copy") inp.addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); $("#next").click(); } });
+    /* مفيش تسليم بضغط Enter داخل خانة الكتابة — التسليم بزر «التالي» بس */
   }
   if($("#play")) $("#play").onclick = ()=>{
     const btn = $("#play"), sub = $("#playsub");
@@ -4664,7 +4671,7 @@ function quizScreen(){
   $("#next").onclick = ()=>{
     const rawAns = state.answers[cur.key];
     const plainAns = (s.t==="order" && Array.isArray(rawAns)) ? rawAns.map(i=>it.words[i]).join(" ") : rawAns;
-    if(!state.revealed[cur.key] && answerIsWrong(s, it, plainAns)){
+    if(!TYPED.has(s.t) && !state.revealed[cur.key] && answerIsWrong(s, it, plainAns)){
       state.revealed[cur.key]=true; quizScreen(); window.scrollTo({top:0,behavior:"smooth"}); return;
     }
     if(s.t==="order"){ const a=state.answers[cur.key]; set(Array.isArray(a)?a.join(" "):""); }
@@ -4818,6 +4825,15 @@ function resultScreen(){
   stopClock(); state.view="result";
   const r = state.result;
   const exam = examById(r.examId);
+  const TYPEDR = new Set(["open","script","para","box","listen","letters","copy"]);
+  const review = [];
+  exam.sections.forEach((s,si)=>s.items.forEach((it,ii)=>{
+    if(!TYPEDR.has(s.t)) return;
+    const k=si+"-"+ii; let v=state.answers[k];
+    if(s.t==="order" && Array.isArray(v)) v=v.map(i=>it.words[i]).join(" ");
+    const got=creditFor(it,s,v), full=itemMarks(s);
+    if(got<full-1e-9) review.push({q:it.q||("الفراغ رقم "+ar(it.n||"")), mine:(v==null||String(v).trim()==="")?"— (فاضية)":String(v), ans:correctText(s,it)});
+  }));
   app.innerHTML = `
   <div class="pad">
     <div class="scorewrap">
@@ -4827,6 +4843,14 @@ function resultScreen(){
     <div class="breakdown">
       ${r.rows.map(x=>`<div class="brow"><b>${esc(x.ar)}</b><span class="m ${x.got<x.max?"bad":""}">${x.got} / ${x.max}</span></div>`).join("")}
     </div>
+    ${review.length?`<div class="review">
+      <div class="rvh">مراجعة الإجابات المكتوبة — تظهر بعد التسليم بس (${ar(review.length)})</div>
+      ${review.map(x=>`<div class="rvi">
+        <div class="rvq" dir="auto">${esc(x.q)}</div>
+        <div class="rvm">إجابتك: <span dir="auto">${esc(x.mine)}</span></div>
+        <div class="rva">الإجابة الصحيحة: <span dir="auto">${esc(x.ans)}</span></div>
+      </div>`).join("")}
+    </div>`:""}
     <div style="margin-top:16px" id="cardholder"></div>
     <div class="row2">
       <button class="btn gold sm" id="dl">⬇️ حمّل الكارت</button>
