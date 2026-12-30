@@ -225,6 +225,9 @@ h2.sec{color:#0b2a4a;font-size:20px}
 </style>
 
 <style id="cp4-theme-final">
+.revealbox{background:#eefaf1;border:1.5px solid #2f9e63;border-radius:14px;padding:12px 14px;margin:12px 6px 2px;color:#14532d;font-size:15px;line-height:1.75;text-align:right}
+.revealbox b{color:#0f5132}
+.opt.right{border-color:#2f9e63 !important;background:#eefaf1 !important;box-shadow:inset 0 0 0 2px #2f9e63}
 :root{
  --green:#0b2a4a; --green-2:#12406f; --green-dark:#061a30; --green-deep:#04121f;
  --gold:#d9a43a; --gold-2:#f2d38a; --gold-soft:#f7e9c4;
@@ -4219,6 +4222,17 @@ const ar = n => String(n);
 const mkNum = n => String(Math.round((Number(n)||0)*100)/100);
 const mk = n => { const v = Math.round((Number(n)||0)*100)/100; if(v===1) return "درجة واحدة"; if(v===2) return "درجتان"; if(Number.isInteger(v)) return mkNum(v)+" "+(v>=3&&v<=10?"درجات":"درجة"); return mkNum(v)+" درجة"; };
 const drj = n => mk(n);
+const OPT_LET = "abcd";
+function correctText(s, it){
+  if(s.t==="mcq") return (OPT_LET[it.ans]||"") + ") " + (it.opts[it.ans]||"");
+  if(s.t==="tf") return it.ans==="T" ? "صح (T)" : (it.ans==="F" ? "غلط (F)" : String(it.ans));
+  if(s.t==="order") return String(it.ans==null?"":it.ans);
+  return String(it.ans==null?"":it.ans);
+}
+function answerIsWrong(s, it, val){
+  if(val===undefined || val===null || val==="") return false;
+  return creditFor(it, s, val) < itemMarks(s) - 1e-9;
+}
 const latDigits = s2 => String(s2==null?"":s2)
   .replace(/[\u0660-\u0669]/g, c => String(c.charCodeAt(0)-0x0660))
   .replace(/(\d+)\s*[\u2013\u2014-]\s*(\d+)/g, "$1 إلى $2");
@@ -4374,7 +4388,7 @@ function startScreen(){
   $("#nm").addEventListener("input", e=>{ state.name=e.target.value; $("#go").disabled = !(state.name.trim() && state.examId); });
   app.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{ state.group=b.dataset.g; startScreen(); });
   app.querySelectorAll(".ex").forEach(b=>b.onclick=()=>{ state.examId=b.dataset.e; startScreen(); });
-  $("#go").onclick = ()=> { if(!state.name.trim()||!state.examId) return; state.answers={}; state.i=0; state.result=null; quizScreen(); };
+  $("#go").onclick = ()=> { if(!state.name.trim()||!state.examId) return; state.answers={}; state.revealed={}; state.i=0; state.result=null; quizScreen(); };
   $("#lb").onclick = ()=> leaderboardScreen("all");
 }
 
@@ -4386,6 +4400,10 @@ function quizScreen(){
   const cur = items[state.i];
   const s = cur.s, it = cur.it;
   const val = state.answers[cur.key];
+  if(!state.revealed) state.revealed={};
+  const revealed = !!state.revealed[cur.key];
+  const curAns = (s.t==="order" && Array.isArray(val)) ? val.map(i=>it.words[i]).join(" ") : val;
+  const showAns = revealed && answerIsWrong(s, it, curAns);
   const pct = Math.round((state.i)/items.length*100);
 
   let body = "";
@@ -4420,21 +4438,21 @@ function quizScreen(){
       ${s.passage?`<div class="passage">${esc(s.passage)}</div>`:""}
       <div class="qtext">${esc(it.q)}</div>
       <div class="opts">
-        <button class="opt big ${val==="T"?"on":""}" data-v="T">T — صح</button>
-        <button class="opt big ${val==="F"?"on":""}" data-v="F">F — غلط</button>
+        <button class="opt big ${val==="T"?"on":""} ${revealed&&it.ans==="T"?"right":""}" data-v="T">T — صح</button>
+        <button class="opt big ${val==="F"?"on":""} ${revealed&&it.ans==="F"?"right":""}" data-v="F">F — غلط</button>
       </div>`;
   } else if(s.t==="yn"){
     body = `
       <div class="qtext">${esc(it.q)}</div>
       <div class="opts">
-        <button class="opt big ${val==="Yes"?"on":""}" data-v="Yes">Yes</button>
-        <button class="opt big ${val==="No"?"on":""}" data-v="No">No</button>
+        <button class="opt big ${val==="Yes"?"on":""} ${revealed&&it.ans==="Yes"?"right":""}" data-v="Yes">Yes</button>
+        <button class="opt big ${val==="No"?"on":""} ${revealed&&it.ans==="No"?"right":""}" data-v="No">No</button>
       </div>`;
   } else if(s.t==="mcq"){
     body = `
       <div class="qtext">${esc(it.q)}</div>
       <div class="opts">
-        ${it.opts.map((o,i)=>`<button class="opt ${String(val)===String(i)?"on":""}" data-v="${i}"><span class="k">${"ab"[i]||i}</span>${esc(o)}</button>`).join("")}
+        ${it.opts.map((o,i)=>`<button class="opt ${String(val)===String(i)?"on":""} ${revealed&&Number(it.ans)===i?"right":""}" data-v="${i}"><span class="k">${"abcd"[i]||i}</span>${esc(o)}</button>`).join("")}
       </div>`;
   } else if(s.t==="order"){
     const picked = Array.isArray(val)?val:[];
@@ -4473,6 +4491,7 @@ function quizScreen(){
       <div class="en">${mk(itemMarks(s))} للسؤال</div>
     </div>
     <div class="qbox">${body}</div>
+    ${showAns?`<div class="revealbox"><b>الإجابة الصحيحة:</b> <span dir="auto">${esc(correctText(s,it))}</span></div>`:""}
     <div class="nav">
       <button class="btn ghost" id="prev" ${state.i===0?"disabled":""}>السابق</button>
       <button class="btn" id="next">${state.i===items.length-1?"صحّح الامتحان":"التالي"}</button>
@@ -4506,6 +4525,11 @@ function quizScreen(){
   });
   $("#prev").onclick = ()=>{ if(state.i>0){ state.i--; quizScreen(); } };
   $("#next").onclick = ()=>{
+    const rawAns = state.answers[cur.key];
+    const plainAns = (s.t==="order" && Array.isArray(rawAns)) ? rawAns.map(i=>it.words[i]).join(" ") : rawAns;
+    if(!state.revealed[cur.key] && answerIsWrong(s, it, plainAns)){
+      state.revealed[cur.key]=true; quizScreen(); window.scrollTo({top:0,behavior:"smooth"}); return;
+    }
     if(s.t==="order"){ const a=state.answers[cur.key]; set(Array.isArray(a)?a.join(" "):""); }
     if(state.i < items.length-1){ state.i++; quizScreen(); window.scrollTo({top:0,behavior:"smooth"}); }
     else finishExam();
@@ -4711,7 +4735,7 @@ function resultScreen(){
     catch(e){ $("#linkwrap").innerHTML = `<div class="linkbox">${esc(link)}</div><p class="hint">انسخ اللينك ده يدوي والصقه في تعليق على بوست المدرسة.</p>`; }
   };
   $("#lb").onclick = ()=> leaderboardScreen(r.examId);
-  $("#again").onclick = ()=>{ state.answers={}; state.i=0; state.result=null; state.group="all"; state.examId=""; startScreen(); };
+  $("#again").onclick = ()=>{ state.answers={}; state.revealed={}; state.i=0; state.result=null; state.group="all"; state.examId=""; startScreen(); };
   if(r.id){ $("#linkwrap").innerHTML = `<div class="linkbox">${esc(link)}</div>`; }
 }
 
