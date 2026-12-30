@@ -3301,7 +3301,7 @@ const EXAMS = [
        "rhyme",
        "game"
       ],
-      "ans": 2
+      "ans": 0
      }
     ],
     "note": "الأسئلة دي عن قصيدة من المنهج — افتكر كلماتها وقافيتها."
@@ -4323,15 +4323,64 @@ function api(params){
 }
 
 /* ============ أدوات ============ */
-function norm(s){
-  return String(s||"").toLowerCase()
-    .replace(/[\u2018\u2019\u201c\u201d]/g,"'")
-    .replace(/[\u2018\u2019\u201c\u201d']/g,"")
-    .replace(/[.,!?;:"]/g," ")
-    .replace(/\s+/g," ").trim();
+const CONTRA=[["it's","it is"],["don't","do not"],["doesn't","does not"],["didn't","did not"],["isn't","is not"],["aren't","are not"],["wasn't","was not"],["weren't","were not"],["can't","can not"],["cannot","can not"],["won't","will not"],["i'm","i am"],["we're","we are"],["they're","they are"],["he's","he is"],["she's","she is"],["that's","that is"],["there's","there is"],["let's","let us"],["you're","you are"],["i've","i have"],["we've","we have"],["they've","they have"],["hasn't","has not"],["haven't","have not"],["couldn't","could not"],["shouldn't","should not"],["wouldn't","would not"]];
+const NUMWORD={one:"1",two:"2",three:"3",four:"4",five:"5",six:"6",seven:"7",eight:"8",nine:"9",ten:"10",eleven:"11",twelve:"12",thirteen:"13",fourteen:"14",fifteen:"15",sixteen:"16",seventeen:"17",eighteen:"18",nineteen:"19",twenty:"20",thirty:"30",forty:"40",fifty:"50",sixty:"60",seventy:"70",eighty:"80",ninety:"90",hundred:"100",thousand:"1000"};
+function canon(s){
+  let t=String(s==null?"":s).toLowerCase()
+    .replace(/[\u2018\u2019\u201b\u02bc`\u00b4]/g,"'")
+    .replace(/[\u201c\u201d]/g,'"')
+    .replace(/[\u0660-\u0669]/g,c=>String(c.charCodeAt(0)-0x0660))
+    .replace(/[\u06f0-\u06f9]/g,c=>String(c.charCodeAt(0)-0x06f0))
+    .replace(/(\d)[,](\d)/g,"$1$2");
+  CONTRA.forEach(p=>{ t=t.split(p[0]).join(p[1]); });
+  t=t.replace(/[\u2013\u2014\-_\/]/g," ")
+     .replace(/[.,!?;:()\[\]{}"']/g," ")
+     .replace(/\s+/g," ").trim();
+  t=t.split(" ").map(w=>NUMWORD[w]||w).join(" ");
+  return t;
+}
+function norm(s){ return canon(s); }
+function tokens(s){ const c=canon(s); return c?c.split(" "):[]; }
+function stem(w){
+  if(w.length<=3) return w;
+  if(/^\d+$/.test(w)) return w;
+  if(/ies$/.test(w)) return w.slice(0,-3)+"y";
+  if(/(ches|shes|xes|sses)$/.test(w)) return w.replace(/es$/,"");
+  if(/s$/.test(w)&&!/ss$/.test(w)) return w.slice(0,-1);
+  if(/ing$/.test(w)) return w.replace(/ing$/,"").replace(/(.)\1$/,"$1");
+  if(/ed$/.test(w)) return w.replace(/ed$/,"").replace(/(.)\1$/,"$1");
+  return w;
+}
+const STOP=new Set(("a an the and or but so because of to in on at for with without by as if then than there here from into about over under "+
+ "my your his her its our their mine yours hers ours theirs me him them us i you he she it we they "+
+ "is are was were be been being am do does did doing done have has had having "+
+ "not no yes this that these those such very also too just only more most much many some any all each every both "+
+ "will would shall should can could may might must "+
+ "get gets got make makes made go goes went take takes took give gives gave say says said tell tells told "+
+ "want wants wanted like likes liked need needs needed use uses used know knows knew think thinks thought "+
+ "find finds found come comes came help helps helped put puts keep keeps kept let lets see sees saw look looks looked "+"live lives lived feed feeds stay stays stayed play plays played work works worked eat eats ate drink drinks slept sleep feels feel sit sits sat "+"people person thing things way lot lots kind kinds type types "+
+ "one two three four five six seven eight nine ten").split(" "));
+function contentOf(list){
+  const out=[];
+  list.forEach(w=>{
+    const isNum=/^\d+$/.test(w);
+    if((w.length>1||isNum) && !STOP.has(w)){
+      const s=isNum?w:stem(w);
+      if(out.indexOf(s)<0) out.push(s);
+    }
+  });
+  return out;
+}
+function accepted(it){
+  const out=[];
+  const push=v=>{ if(v!=null && String(v).trim()!=="") out.push(String(v)); };
+  push(it.ans);
+  if(it.alt!=null) push(it.alt);
+  if(Array.isArray(it.alts)) it.alts.forEach(push);
+  return out;
 }
 function lev(a,b){
-  a=norm(a); b=norm(b);
+  a=canon(a); b=canon(b);
   const m=a.length, n=b.length;
   if(!m) return n?0:1;
   let prev=Array.from({length:n+1},(_,j)=>j);
@@ -4342,44 +4391,42 @@ function lev(a,b){
   }
   return 1 - prev[n]/Math.max(m,n);
 }
-const STOP=new Set("a an the and or but so because of to in on at for with my your his her its our their i you he she it we they is are was were be been am do does did not no yes this that these those from by as if then than there here".split(" "));
-function keyTokens(s){ return norm(s).split(" ").filter(w=>w.length>1&&!STOP.has(w)); }
-function acceptList(it){
-  const out=[]; if(it.ans) out.push(it.ans);
-  (it.alts||[]).forEach(x=>{ if(x) out.push(x); });
-  return out;
-}
-function openScore(it, val, full){
-  if(!val) return 0;
-  const cands = acceptList(it);
-  if(!cands.length) return 0;
-  const v = norm(val);
-  if(!v) return 0;
-  let best = 0;
-  cands.forEach(c=>{
-    const nc = norm(c); if(!nc) return;
-    if(v === nc){ best = 1; return; }
-    if(v.indexOf(nc) > -1){ best = Math.max(best, 0.95); }
-    const k = keyTokens(c);
-    if(k.length){
-      let hit = 0; k.forEach(w=>{ if(v.indexOf(w) > -1) hit++; });
-      best = Math.max(best, hit / k.length);
-    }
-    best = Math.max(best, lev(val, c) * 0.9);
+/* ===== تصحيح الإجابات المكتوبة ===== */
+function writtenScore(it, val, full){
+  const raw=canon(val);
+  if(!raw) return 0;
+  const vt=tokens(val).map(stem);
+  if(!vt.length) return 0;
+  const vc=contentOf(tokens(val));
+  let best=0, numHit=false;
+  accepted(it).forEach(a=>{
+    const at=tokens(a).map(stem);
+    const ac=contentOf(tokens(a));
+    const aNums=at.filter(w=>/^\d+$/.test(w));
+    if(aNums.length && aNums.every(n=>vt.indexOf(n)>-1)) numHit=true;
+    if(!ac.length){ if(vt.join(" ")===at.join(" ")) best=Math.max(best,1); return; }
+    const hit=ac.filter(w=>vc.indexOf(w)>-1).length;
+    const cov=hit/ac.length;
+    const sPh=" "+vt.join(" ")+" ", aPh=" "+at.join(" ")+" ";
+    const phrase=(sPh.indexOf(aPh)>-1 || aPh.indexOf(sPh)>-1);
+    if(phrase && cov>=0.34) best=Math.max(best,1);
+    if(vc.length && vc.every(w=>ac.indexOf(w)>-1)) best=Math.max(best,1); /* الطالب كتب جزء من الإجابة الصح */
+    best=Math.max(best,cov);
   });
-  if(best >= 0.7) return full;
-  if(best >= 0.45) return Math.round(full*0.5*100)/100;
+  if(numHit) best=Math.max(best,0.75);
+  if(best>=0.5) return full;
+  if(best>=0.34) return Math.round(full*0.5*100)/100;
   return 0;
 }
 function paraScore(section, val, full){
   if(!val) return 0;
-  const words=norm(val).split(" ").filter(Boolean);
+  const words=canon(val).split(" ").filter(Boolean);
   let m=0;
   if(words.length>=18) m+=3; else if(words.length>=12) m+=2; else if(words.length>=6) m+=1;
-  const a=" "+norm(val)+" ";
-  let g=0; (section.guide||[]).forEach(w=>{ if(a.indexOf(norm(w))>-1) g++; });
+  const a=" "+canon(val)+" ";
+  let g=0; (section.guide||[]).forEach(w=>{ if(a.indexOf(canon(w))>-1) g++; });
   m+=Math.min(3,g);
-  const sents=String(val).split(/[.!?]+/).filter(x=>norm(x).split(" ").filter(Boolean).length>2).length;
+  const sents=String(val).split(/[.!?]+/).filter(x=>canon(x).split(" ").filter(Boolean).length>2).length;
   if(sents>=3) m+=1;
   return Math.min(full, m);
 }
@@ -4396,19 +4443,30 @@ function itemMarks(section){ return section.marks / section.items.length; }
 function correct(it, section, val){
   if(val===undefined || val===null || val==="") return false;
   if(section.t==="tf"||section.t==="yn"||section.t==="mcq") return String(val)===String(it.ans);
-  if(section.t==="order") return norm(val)===norm(it.ans);
-  if(section.t==="listen"||section.t==="letters") return norm(val)===norm(it.ans);
-  if(section.t==="box") return norm(val)===norm(it.ans) || (it.alt && norm(val)===norm(it.alt));
+  if(section.t==="order"){
+    const v=tokens(Array.isArray(val)?val.join(" "):val).join(" ");
+    return accepted(it).some(a=>tokens(a).join(" ")===v);
+  }
+  if(section.t==="listen"||section.t==="letters"||section.t==="box"){
+    const v=canon(val);
+    if(!v) return false;
+    return accepted(it).some(a=>{
+      const c=canon(a);
+      if(c===v) return true;
+      if(/^\d+$/.test(c)||/^\d+$/.test(v)) return c===v;
+      return lev(v,c)>=0.85;
+    });
+  }
   if(section.t==="copy") return lev(val,it.ans)>=0.999;
   return false;
 }
 function creditFor(it, section, val){
   const full = itemMarks(section);
-  if(section.t==="open"||section.t==="script") return openScore(it, val, full);
+  if(section.t==="open"||section.t==="script") return writtenScore(it, val, full);
   if(section.t==="para") return paraScore(section, val, full);
   if(correct(it,section,val)) return full;
   if(section.t==="copy" && val && lev(val,it.ans)>=0.85) return Math.round(full*0.4*100)/100;
-  if((section.t==="listen"||section.t==="letters"||section.t==="box") && val && norm(val)===norm(it.ans)) return full;
+  if((section.t==="listen"||section.t==="letters"||section.t==="box") && val && lev(val,it.ans)>=0.72) return Math.round(full*0.5*100)/100;
   return 0;
 }
 function speak(text){
