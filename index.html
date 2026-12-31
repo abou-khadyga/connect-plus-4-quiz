@@ -90,7 +90,8 @@ input.name,.inp{
 .opt.on .k{background:var(--gold);color:#3a2708}
 .opt.big{justify-content:center;font-size:19px;font-weight:800}
 .answerbox{margin-top:6px}
-.orderarea{min-height:64px;border:1.5px dashed var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.orderarea{min-height:64px;border:1.5px dashed var(--line);border-radius:14px;background:#fff;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;direction:ltr;justify-content:flex-start;text-align:left}
+.wordbox.pool{direction:ltr;justify-content:flex-start;text-align:left}
 .orderarea .chip{border-style:solid;background:#eef4fa;border-color:var(--green);cursor:pointer}
 .pool .chip{cursor:pointer;border-style:solid;border-color:#cfdce8;background:#fff}
 .speak{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 12px}
@@ -4588,8 +4589,8 @@ function quizScreen(){
     const rest = it.words.map((w,i)=>({w,i})).filter(x=>!picked.includes(x.i));
     body = `
       <div class="qtext" style="font-size:13px;color:#5b7189">اضغط الكلمات بالترتيب الصح</div>
-      <div class="orderarea" id="area">${picked.map(i=>`<span class="chip" data-rm="${i}">${esc(it.words[i])}</span>`).join("")||'<span style="color:#9bb0a5;font-size:13px">…</span>'}</div>
-      <div class="wordbox pool" style="margin-top:12px">${rest.map(x=>`<span class="chip" data-add="${x.i}">${esc(x.w)}</span>`).join("")}</div>`;
+      <div class="orderarea" id="area" dir="ltr">${picked.map(i=>`<span class="chip" dir="ltr" data-rm="${i}">${esc(it.words[i])}</span>`).join("")||'<span style="color:#9bb0a5;font-size:13px">…</span>'}</div>
+      <div class="wordbox pool" dir="ltr" style="margin-top:12px">${rest.map(x=>`<span class="chip" dir="ltr" data-add="${x.i}">${esc(x.w)}</span>`).join("")}</div>`;
   } else if(s.t==="open"){
     body = `
       ${s.passage?`<div class="passage">${pas(s.passage)}</div>`:""}
@@ -4674,7 +4675,6 @@ function quizScreen(){
     if(!TYPED.has(s.t) && !state.revealed[cur.key] && answerIsWrong(s, it, plainAns)){
       state.revealed[cur.key]=true; quizScreen(); window.scrollTo({top:0,behavior:"smooth"}); return;
     }
-    if(s.t==="order"){ const a=state.answers[cur.key]; set(Array.isArray(a)?a.join(" "):""); }
     if(state.i < items.length-1){ state.i++; quizScreen(); window.scrollTo({top:0,behavior:"smooth"}); }
     else finishExam();
   };
